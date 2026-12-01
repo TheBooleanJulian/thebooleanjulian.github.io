@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/tbj-v2.png" width="120" height="120" alt="TheBooleanJulian avatar" style="border-radius:50%">
+<img src="aperturexd/assets/tbj-v2.png" width="120" height="120" alt="TheBooleanJulian avatar" style="border-radius:50%">
 
 # thebooleanjulian.github.io
 
@@ -17,7 +17,18 @@
 
 A GitHub Pages landing page for [@TheBooleanJulian](https://github.com/TheBooleanJulian) that dynamically fetches and displays public repositories via the GitHub API. Instead of a static list of projects, it pulls live repo data on load — so the showcase stays current without manual updates.
 
+The homepage is a Windows Vista / Aero-inspired glass design. The previous Windows XP-style desktop (Aperture XD) is archived, fully working, at [thebooleanjulian.dev/aperturexd](https://thebooleanjulian.dev/aperturexd/).
+
 ## Features
+
+**Homepage (v3)**
+
+- Project Suite: every public repo as an Adobe-style two-letter app tile, auto-sorted into five colour-coded categories, with a dot on tiles that have a live site
+- Recent Activity (latest pushes), Featured carousel (repos with a live site), About Me from the GitHub profile, Quick Links
+- Search (press `/`), dark and light mode (follows the OS first), responsive down to phones
+- Repo data cached in `localStorage` for 10 minutes, with a stale-data notice if GitHub is unreachable
+
+**Aperture XD archive (`/aperturexd/`)**
 
 - Dynamic project showcase powered by the GitHub API (no manual list maintenance), auto-categorized by use case into selectable tabs
 - Aperture XD-themed desktop: draggable-free windows with minimize/maximize/close and taskbar restore, a Start Menu, desktop icons, and a boot/shutdown screen
@@ -31,7 +42,7 @@ A GitHub Pages landing page for [@TheBooleanJulian](https://github.com/TheBoolea
 
 | Layer | Choice |
 |---|---|
-| Frontend | Plain HTML/CSS/JS (`index.html`, one script per JulianOS app, `games.js`) and vendored [XP.css](https://botoxparty.github.io/XP.css/) |
+| Frontend | Homepage: one self-contained `index.html`. Archive: plain HTML/CSS/JS in `aperturexd/` with vendored [XP.css](https://botoxparty.github.io/XP.css/) |
 | Data | GitHub REST API (client-side fetch, cached in `localStorage`) |
 | Hosting | GitHub Pages, custom domain via `CNAME`, proxied by Cloudflare |
 
@@ -53,22 +64,13 @@ open index.html
 
 ```
 thebooleanjulian.github.io/
-|-- index.html          page, styles, project showcase, boot/login flow
-|-- os.js               window manager + app registry
-|-- shell.js            Start menu, Run dialog, context menus, keyboard shell
-|-- fs.js, explorer.js  virtual filesystem + Explorer
-|-- browser.js, cmd.js, taskmgr.js, controlpanel.js   JulianOS apps
-|-- notifications.js, achievements.js, easter-eggs.js
-|-- persist.js          saved window state
-|-- games.js            mini-games, Paint, Notepad, media player
+|-- index.html          homepage: markup, styles and script in one file
+|-- assets/             avatar, link-preview image, favicon
 |-- favicon.ico, robots.txt, sitemap.xml, CNAME
-|-- assets/
-|   |-- xp.css          vendored XP.css v0.2.6 (dead @font-face rules removed)
-|   |-- bliss.svg       wallpaper
-|   |-- tbj-v2.png      full-size avatar (README only)
-|   |-- tbj-512.png     link-preview image
-|   |-- tbj-256.png     on-page avatar
-|   `-- favicon-32.png
+|-- aperturexd/         archived XP site (v2.1.0), unchanged apart from URLs
+|   |-- index.html, os.js, shell.js, fs.js, explorer.js, games.js, ...
+|   `-- assets/xp.css, bliss.svg, ...
+|-- docs/plans/         agreed plans
 |-- LICENSE
 |-- NOTICE
 `-- COMMERCIAL-LICENSE.md
@@ -78,6 +80,7 @@ thebooleanjulian.github.io/
 
 Versioned loosely as semver: **major** = a redesign or breaking change to how the site presents itself, **minor** = a new user-facing feature, **patch** = a fix to existing behavior.
 
+- **v3.0.0** — *2026-12-01* — Redesign the homepage in a Windows Vista / Aero-inspired glass style: live Project Suite app tiles in five categories, Recent Activity, Featured carousel, search and light mode. Archive the XP desktop, unchanged, at `/aperturexd/`
 - **v2.1.0** — *2026-11-26* — Skip boot/login on reload or with `?skip`; page through all repos (no 100 cap); remember README thumbnails per repo (about 450 requests per repeat visit down to about 13); fix homepage links missing `https://`; smaller avatar and favicon; meta description, Open Graph tags, sitemap and no-JS fallback; drop XP.css font rules whose files 404ed
 - **v2.0.0** — *2026-09-01* — JulianOS: shared window manager, virtual filesystem + Explorer, Run dialog and context menus, Internet Explorer, session persistence, mobile shell, Command Prompt, Task Manager, Control Panel, notifications, achievements, easter eggs and an accessibility pass; XP branding renamed to Migusoft Aperture XD
 - **v1.6.0** — *2026-07-24* — Categorize projects by persona (Bots & Automations, Games & Fun, Web Apps & Sites, Dev Tools & Scripts, Other) and present them as selectable tabs instead of one flat grid
@@ -101,6 +104,7 @@ Versioned loosely as semver: **major** = a redesign or breaking change to how th
 - [x] Persona-based project categorization tabs
 - [x] Persistent window state across page reloads
 - [x] Right-click context menus for the desktop and windows
+- [x] Vista-style homepage with the XP desktop archived at `/aperturexd/`
 
 ## Future Roadmap
 
