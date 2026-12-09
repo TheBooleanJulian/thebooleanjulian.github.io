@@ -1,0 +1,2205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aperture XD — The Boolean Julian (archive)</title>
+  <meta name="description" content="Projects by TheBooleanJulian, a Singapore developer building Telegram bots, web apps and automation tools, presented as a retro desktop with live GitHub projects and mini-games.">
+  <link rel="canonical" href="https://thebooleanjulian.dev/aperturexd/">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/tbj-256.png">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://thebooleanjulian.dev/aperturexd/">
+  <meta property="og:title" content="The Boolean Julian">
+  <meta property="og:description" content="Telegram bots, web apps and automation tools by TheBooleanJulian, on a retro desktop.">
+  <meta property="og:image" content="https://thebooleanjulian.dev/aperturexd/assets/tbj-512.png">
+  <meta property="og:image:width" content="512">
+  <meta property="og:image:height" content="512">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="The Boolean Julian">
+  <meta name="twitter:description" content="Telegram bots, web apps and automation tools by TheBooleanJulian, on a retro desktop.">
+  <meta name="twitter:image" content="https://thebooleanjulian.dev/aperturexd/assets/tbj-512.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/xp.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --accent:      #0a3faa;
+      --accent-mid:  #1657d0;
+      --accent-light:#3d94f6;
+      --accent-dim:  rgba(10,63,170,.12);
+      --silver:      #ece9d8;
+      --silver-dark: #d4d0c8;
+      --text:        #1a1a1a;
+      --muted:       #4a4a4a;
+      --radius:      6px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: Tahoma, 'Segoe UI', Verdana, sans-serif;
+      background: linear-gradient(180deg, #3a7bd5 0%, #6fb1e8 45%, #9ed4f2 70%, #cdeaf5 100%);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+      padding-bottom: 34px;
+    }
+
+    /* ── DESKTOP BACKDROP (Bliss-style wallpaper) ── */
+    body::before {
+      content: '';
+      position: fixed; z-index: -2;
+      inset: 0;
+      background: url("assets/bliss.svg") center / cover no-repeat;
+      pointer-events: none;
+    }
+    .cloud {
+      position: fixed; z-index: -1;
+      background: rgba(255,255,255,.85);
+      border-radius: 50%;
+      filter: blur(2px);
+      box-shadow:
+        40px 6px 0 -6px rgba(255,255,255,.85),
+        -36px 10px 0 -8px rgba(255,255,255,.75),
+        14px -14px 0 -4px rgba(255,255,255,.7);
+      pointer-events: none;
+      opacity: .8;
+    }
+    .cloud-1 { top: 8%;  left: -20%; width: 90px; height: 34px; animation: drift-cloud 70s linear infinite; }
+    .cloud-2 { top: 18%; left: -30%; width: 60px; height: 24px; animation: drift-cloud 95s linear infinite 8s; }
+    @keyframes drift-cloud {
+      from { transform: translateX(0); }
+      to   { transform: translateX(140vw); }
+    }
+
+    /* ── TASKBAR ── */
+    .taskbar {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 3000;
+      height: 34px;
+      display: flex; align-items: center; gap: .5rem;
+      padding: 2px 4px;
+      background: linear-gradient(180deg, #2a8ae0 0%, #1560d4 6%, #0f4fc0 90%, #0a3faa 100%);
+      border-top: 1px solid #5fb0ff;
+      box-shadow: 0 -2px 6px rgba(0,0,0,.4);
+    }
+    .start-btn {
+      display: flex; align-items: center; gap: .35rem;
+      height: 27px; padding: 0 .9rem 0 .5rem;
+      font-family: Tahoma, sans-serif; font-weight: 700; font-style: italic; font-size: .85rem;
+      color: #fff; text-shadow: 1px 1px 1px rgba(0,0,0,.4);
+      background: linear-gradient(180deg,#8bdb4f,#3fa817 45%,#2c8a0d);
+      border: 1px solid #1f6b08;
+      border-radius: 4px 12px 12px 4px;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .start-btn:hover { filter: brightness(1.1); }
+    .start-btn:active { filter: brightness(.9); }
+    .start-icon { display: inline-flex; flex-shrink: 0; filter: drop-shadow(1px 1px 1px rgba(0,0,0,.35)); }
+    .taskbar-sep { width: 1px; height: 22px; background: rgba(255,255,255,.25); flex-shrink: 0; }
+    .taskbar-items { display: flex; gap: .3rem; flex: 1; min-width: 0; }
+    .taskbar-item {
+      display: flex; align-items: center; gap: .35rem;
+      height: 27px; padding: 0 .65rem;
+      font-size: .78rem; color: #fff; text-decoration: none;
+      background: linear-gradient(180deg, rgba(255,255,255,.15), rgba(255,255,255,0));
+      border: 1px solid transparent;
+      border-radius: 3px;
+      white-space: nowrap;
+    }
+    .taskbar-item:hover { background: rgba(255,255,255,.22); border-color: rgba(255,255,255,.35); }
+    .taskbar-tray {
+      display: flex; align-items: center; gap: .15rem;
+      height: 25px; padding: 0 .7rem;
+      background: linear-gradient(180deg,#0c4bb8,#0a3aa0);
+      border-left: 1px solid rgba(0,0,0,.3);
+      border-radius: 3px 0 0 3px;
+      font-size: .75rem; color: #dbe9ff;
+      font-family: 'JetBrains Mono', monospace;
+      flex-shrink: 0;
+    }
+    .tray-colon { animation: blink 1s step-end infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    /* ── HERO WINDOW ── */
+    .hero-wrap { max-width: 900px; margin: 2.5rem auto 2rem; padding: 0 2rem; }
+    .hero-body {
+      flex-direction: row !important;
+      align-items: center; gap: 2rem;
+      padding: 1.5rem !important;
+    }
+    .hero-window:hover { transform: none; filter: drop-shadow(2px 4px 12px rgba(0,0,0,.5)); }
+    .hero-avatar {
+      flex-shrink: 0;
+      width: 110px; height: 110px;
+      border-radius: 50%;
+      border: 3px solid var(--accent);
+      animation: avatar-glow 3.5s ease-in-out infinite;
+    }
+    @keyframes avatar-glow {
+      0%, 100% { box-shadow: 0 0 16px rgba(10,63,170,.35); }
+      50%      { box-shadow: 0 0 26px rgba(10,63,170,.55); }
+    }
+    .hero-text h1 {
+      font-size: 1.8rem; font-weight: 700;
+      margin-bottom: .3rem; color: var(--text);
+    }
+    .hero-text h1 span { color: var(--accent); }
+    .hero-subtitle {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .8rem; color: var(--accent);
+      margin-bottom: .6rem;
+    }
+    .hero-bio { color: var(--muted); font-size: .9rem; max-width: 480px; }
+    .hero-links {
+      display: flex; flex-wrap: wrap; gap: .6rem;
+      margin-top: 1rem;
+    }
+    .btn {
+      display: inline-flex; align-items: center; gap: .4rem;
+      padding: .4rem 1rem;
+      border-radius: 3px; font-size: .8rem; font-weight: 500;
+      text-decoration: none; transition: all .15s;
+      color: #000;
+      background: linear-gradient(180deg,#fefefe,#ece9d8 60%,#d4d0c8);
+      border: 1px solid #8f8f8f;
+      box-shadow: inset 0 1px 0 #fff;
+    }
+    .btn:hover {
+      border-color: var(--accent);
+      background: linear-gradient(180deg,#eef5ff,#cfe0f7 60%,#a9c6ee);
+    }
+    .btn:active { box-shadow: inset 1px 1px 3px rgba(0,0,0,.35); transform: translateY(1px); }
+    .btn-primary {
+      background: linear-gradient(180deg,#3d94f6,#0a3faa 90%);
+      color: #fff; border-color: var(--accent);
+      text-shadow: 1px 1px 1px rgba(0,0,0,.3);
+    }
+    .btn-primary:hover { background: linear-gradient(180deg,#5fa8ff,#1657d0 90%); }
+
+    /* ── SECTION / EXPLORER WINDOW ── */
+    section { max-width: 900px; margin: 0 auto; padding: 0 2rem 2.5rem; }
+    .xp-addressbar {
+      display: flex; align-items: center; gap: .4rem;
+      padding: .35rem .6rem;
+      background: var(--silver);
+      border-bottom: 1px solid #b8b3a0;
+      font-size: .78rem; color: var(--muted);
+    }
+    .xp-addressbar b { color: var(--text); }
+    .section-header {
+      display: flex; align-items: center; gap: .75rem;
+      margin-bottom: 1rem;
+    }
+    .section-title {
+      font-size: .82rem; font-weight: 700;
+      color: var(--muted); text-transform: uppercase; letter-spacing: .06em;
+      white-space: nowrap;
+    }
+    .section-line {
+      flex: 1; height: 1px; background: #ddd;
+    }
+    .section-count {
+      font-size: .75rem; color: var(--muted);
+      font-family: 'JetBrains Mono', monospace;
+      white-space: nowrap;
+    }
+
+    /* ── PROJECT GRID ── */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1rem;
+    }
+    /* ── CATEGORY TABS (chrome via XP.css menu[role=tablist]) ── */
+    #category-tabs { margin-bottom: 0; }
+    .category-tab { cursor: pointer; white-space: nowrap; font-family: Tahoma, sans-serif; font-size: .78rem; }
+    .category-tab-icon { font-size: .95rem; }
+    .category-tab-count {
+      font-size: .68rem;
+      background: var(--accent-dim); color: var(--accent);
+      padding: .05rem .4rem; border-radius: 8px;
+      margin-left: .3rem;
+    }
+    #repo-panel { padding: .5rem .25rem .25rem; background: none; border: none; box-shadow: none; }
+    .category-persona {
+      grid-column: 1 / -1;
+      font-size: .78rem; color: var(--muted); font-style: italic;
+      margin: -.25rem 0 .25rem;
+    }
+    /* ── XP WINDOW CARD (chrome via XP.css, layout via .card) ── */
+    .card {
+      position: relative;
+      display: flex; flex-direction: column;
+      font-family: Tahoma, 'Segoe UI', Verdana, sans-serif;
+      overflow: hidden;
+      filter: drop-shadow(2px 3px 6px rgba(0,0,0,.4));
+      transition: transform .2s, filter .2s;
+    }
+    .card:hover {
+      transform: translateY(-2px);
+      filter: drop-shadow(0 6px 14px rgba(0,0,0,.45));
+    }
+    .xp-icon { font-size: .8rem; flex-shrink: 0; }
+    .title-bar-text a { color: inherit; text-decoration: none; }
+    .title-bar-text a:hover { text-decoration: underline; }
+    .window-body {
+      margin: 0 !important;
+      background: #fff;
+      border-top: 1px solid #a8c4e0;
+      padding: .9rem 1rem 1rem;
+      display: flex; flex-direction: column; gap: .6rem;
+      flex: 1;
+    }
+    .card-thumb {
+      display: block;
+      width: calc(100% + 2rem);
+      margin: -.9rem -1rem 0;
+      aspect-ratio: 1536 / 1024;
+      object-fit: cover;
+      background: #dce8fb;
+      border-bottom: 1px solid #a8c4e0;
+    }
+    .card-desc {
+      font-size: .82rem; color: #444;
+      flex: 1;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .card-desc-empty {
+      font-size: .82rem; color: #999;
+      font-style: italic; flex: 1;
+    }
+    .card-footer {
+      display: flex; align-items: center; gap: .5rem;
+      flex-wrap: wrap;
+      padding-top: .5rem;
+      border-top: 1px solid #ddd;
+    }
+    .lang-dot {
+      width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0;
+    }
+    .lang-label { font-size: .78rem; color: #555; }
+    .tag {
+      font-size: .72rem; font-weight: 500;
+      padding: .15rem .5rem;
+      border-radius: 4px;
+      background: #dce8fb; color: #0b3fa8;
+    }
+    .card-footer-right {
+      margin-left: auto;
+      display: flex; align-items: center; gap: .5rem;
+    }
+    .star { font-size: .78rem; color: #b8860b; }
+    .site-link {
+      position: relative; z-index: 1;
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 24px; height: 24px;
+      border-radius: 6px;
+      color: #0b3fa8;
+      transition: color .2s, background .2s;
+    }
+    .site-link:hover { color: #fff; background: #0b3fa8; }
+
+    /* ── LOADING / ERROR ── */
+    .state-msg {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 3rem 1rem;
+      color: var(--muted);
+      font-size: .9rem;
+    }
+    .state-msg a { color: var(--accent); }
+    .state-msg-stale {
+      grid-column: unset;
+      padding: .5rem 1rem;
+      margin-bottom: 1rem;
+      text-align: left;
+      font-size: .8rem;
+      border: 1px dashed var(--muted);
+      border-radius: 4px;
+    }
+    .spinner {
+      display: inline-block;
+      width: 20px; height: 20px;
+      border: 2px solid #ddd;
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin .7s linear infinite;
+      margin-bottom: .75rem;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ── SCROLLBAR ── */
+    ::-webkit-scrollbar { width: 16px; }
+    ::-webkit-scrollbar-track { background: var(--silver); border-left: 1px solid #8f8f8f; }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg,#3d94f6,#0a3faa);
+      border: 1px solid #0a3faa; border-radius: 2px;
+    }
+
+    /* ── FOOTER (status bar) ── */
+    footer {
+      max-width: 900px; margin: 0 auto 1.5rem;
+      background: linear-gradient(180deg,#f4f2ea,#d8d4c4);
+      border: 1px solid #b8b3a0;
+      border-radius: 3px;
+      box-shadow: 0 1px 4px rgba(0,0,0,.3);
+      text-align: center;
+      padding: .6rem 1rem;
+      font-size: .75rem; color: #333;
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+
+    /* ── BOOT / LOGIN / SHUTDOWN / RESTART SCREENS ── */
+    .boot-screen {
+      position: fixed; inset: 0; z-index: 9999;
+      background: #000;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 1.5rem;
+      color: #fff;
+      transition: opacity .6s ease;
+    }
+    .boot-screen.hidden { opacity: 0; pointer-events: none; }
+
+    /* ── Boot (BIOS-style POST) ── */
+    .boot-stage { display: none; flex-direction: column; align-items: center; justify-content: center; gap: 1.3rem; text-align: center; }
+    .boot-screen.phase-boot { background: #000; }
+    .boot-screen.phase-boot .boot-stage-boot { display: flex; position: absolute; inset: 0; }
+    .boot-logo-wrap { display: flex; flex-direction: column; align-items: center; gap: .5rem; }
+    .boot-flag { filter: drop-shadow(1px 2px 2px rgba(0,0,0,.6)); }
+    .boot-wordmark { font-family: Tahoma, sans-serif; color: #fff; line-height: 1.05; }
+    .boot-wordmark small { display: block; font-size: .68rem; font-weight: 400; color: #bbb; letter-spacing: .03em; }
+    .boot-wordmark b { font-size: 2.3rem; font-weight: 700; }
+    .boot-wordmark i {
+      font-style: italic; font-size: 1.15rem; color: #ff9d2e;
+      margin-left: .25rem; vertical-align: top;
+    }
+    .boot-bar {
+      width: 220px; height: 15px; margin-top: .4rem;
+      border: 1px solid #4a4a4a; border-radius: 1px;
+      overflow: hidden;
+      background: #000;
+      position: relative;
+    }
+    .boot-bar span {
+      position: absolute; top: 1px; bottom: 1px; width: 30px;
+      background: linear-gradient(90deg,#1748b0,#5b9df9,#1748b0);
+      animation: boot-block 1.6s linear infinite;
+      left: -30px;
+    }
+    .boot-bar span:nth-child(2) { animation-delay: .25s; }
+    .boot-bar span:nth-child(3) { animation-delay: .5s; }
+    @keyframes boot-block { from { left: -30px; } to { left: 220px; } }
+    .boot-caption { font-family: Tahoma, sans-serif; font-size: .75rem; color: #999; }
+    .boot-footer {
+      position: absolute; left: 0; right: 0; bottom: 20px;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 clamp(1rem, 4vw, 2.4rem);
+      font-family: Tahoma, sans-serif; font-size: .68rem; color: #777;
+    }
+    .boot-footer .boot-footer-brand { font-weight: 700; color: #999; }
+
+    /* ── Login (XP Welcome screen) ── */
+    .boot-screen.phase-login { background: #3a63c8; }
+    .boot-screen.phase-login .boot-stage-login { display: flex; }
+    .boot-stage-login {
+      position: absolute; inset: 0;
+      flex-direction: column; align-items: stretch; justify-content: flex-start;
+      gap: 0; text-align: left;
+    }
+    .xp-login-top {
+      flex-shrink: 0; height: 64px;
+      background: linear-gradient(180deg,#0d3aad,#082a86);
+      border-bottom: 1px solid #4d76d9;
+    }
+    .xp-login-body {
+      flex: 1; display: flex; position: relative;
+      background: radial-gradient(circle at 16% 14%, #c3d5f8, #4066c9 55%, #2748a0 100%);
+    }
+    .xp-login-left {
+      flex: 1.2; display: flex; flex-direction: column; justify-content: center;
+      gap: 1.6rem; padding: 0 clamp(1.2rem, 5vw, 4rem);
+    }
+    .xp-login-logo { display: flex; align-items: center; gap: .8rem; }
+    .xp-login-logo-text { font-family: Tahoma, sans-serif; color: #fff; line-height: 1.05; }
+    .xp-login-logo-text small { display: block; font-size: .7rem; font-weight: 400; color: #dde6fb; }
+    .xp-login-logo-text b { font-size: clamp(1.4rem, 4vw, 2.1rem); font-weight: 700; }
+    .xp-login-logo-text i {
+      font-size: 1.05rem; font-style: italic; color: #ff9d2e; margin-left: .25rem;
+      text-shadow: 1px 1px 1px rgba(0,0,0,.3);
+    }
+    .xp-login-hint {
+      font-family: Tahoma, sans-serif; font-size: 1.05rem; color: #fff;
+      text-shadow: 1px 1px 2px rgba(0,0,0,.35); max-width: 320px;
+    }
+    .xp-login-divider { width: 1px; margin: 2.6rem 0; background: rgba(255,255,255,.4); flex-shrink: 0; }
+    .xp-login-right { flex: 1; display: flex; align-items: center; padding: 0 clamp(1.2rem, 4vw, 3rem); }
+    .login-user {
+      display: flex; align-items: center; gap: 1rem;
+      width: 100%; max-width: 360px;
+      padding: .8rem 1rem;
+      border: 1px solid rgba(255,255,255,.3);
+      border-radius: 6px;
+      background: linear-gradient(90deg, rgba(255,255,255,.22), rgba(255,255,255,.05));
+      color: #fff; text-align: left; cursor: pointer;
+      transition: background .15s, border-color .15s;
+    }
+    .login-user:hover, .login-user:focus-visible {
+      background: linear-gradient(90deg, rgba(255,255,255,.4), rgba(255,255,255,.12));
+      border-color: #ffd97a;
+      outline: none;
+    }
+    .login-avatar {
+      width: 58px; height: 58px; border-radius: 4px;
+      object-fit: cover; flex-shrink: 0;
+      border: 1px solid rgba(0,0,0,.4);
+      box-shadow: 0 0 0 2px rgba(255,255,255,.75);
+    }
+    .login-user-info { display: flex; flex-direction: column; gap: .2rem; min-width: 0; }
+    .login-user-name { font-family: Tahoma, sans-serif; font-size: 1.15rem; font-weight: 700; }
+    .login-user-sub { font-family: Tahoma, sans-serif; font-size: .8rem; color: #dbe8ff; }
+    .login-footer {
+      flex-shrink: 0;
+      display: flex; align-items: center; justify-content: space-between; gap: 1.5rem;
+      padding: .85rem clamp(1.2rem, 5vw, 3rem);
+      background: linear-gradient(180deg,#0d3aad,#082a86);
+      border-top: 2px solid transparent;
+      border-image: linear-gradient(90deg,#ffb144,#ffe9b8,#ffb144) 1;
+    }
+    .xp-login-shutdown {
+      display: flex; align-items: center; gap: .6rem;
+      background: none; border: none; cursor: pointer;
+      font-family: Tahoma, sans-serif; font-size: .92rem; font-weight: 700; color: #fff;
+      text-shadow: 1px 1px 2px rgba(0,0,0,.4);
+    }
+    .xp-power-icon {
+      width: 1.7rem; height: 1.7rem; border-radius: 50%; flex-shrink: 0;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: .85rem; color: #fff;
+      background: radial-gradient(circle at 35% 30%,#ff8a6b,#c02b0e);
+      box-shadow: inset 0 0 0 1px rgba(0,0,0,.3);
+    }
+    .xp-login-note {
+      font-family: Tahoma, sans-serif; font-size: .74rem; color: #cfe0ff;
+      max-width: 320px; text-align: right;
+    }
+
+    /* ── Shutdown / Restart ── */
+    .boot-screen.shutdown { background: #3a63c8; }
+    .boot-screen.shutdown .boot-stage-shutdown { display: flex; }
+    .boot-stage-shutdown {
+      position: absolute; inset: 0;
+      flex-direction: column; align-items: stretch; justify-content: flex-start;
+      gap: 0; text-align: center;
+    }
+    .shutdown-bar {
+      flex-shrink: 0; height: 64px;
+      background: linear-gradient(180deg,#0d3aad,#082a86);
+    }
+    .shutdown-bar-top { border-bottom: 1px solid #4d76d9; }
+    .shutdown-bar-bottom { border-top: 1px solid #4d76d9; }
+    .shutdown-panel {
+      flex: 1;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.1rem;
+      background: radial-gradient(circle at 30% 20%, #c3d5f8, #4066c9 55%, #2748a0 100%);
+      color: #fff;
+      animation: shutdown-pulse 2.4s ease-in-out infinite;
+    }
+    .shutdown-logo { flex-shrink: 0; filter: drop-shadow(1px 2px 2px rgba(0,0,0,.4)); }
+    @keyframes shutdown-pulse { 0%,100% { opacity: .75; } 50% { opacity: 1; } }
+    .shutdown-hint { font-family: Tahoma, sans-serif; font-size: 1.3rem; font-weight: 700; text-align: center; text-shadow: 1px 1px 2px #000; }
+    .shutdown-caption { font-family: Tahoma, sans-serif; font-size: .85rem; color: #d3ddf8; text-align: center; }
+    /* Safe-to-turn-off state */
+    .boot-screen.safe .boot-stage-shutdown { display: flex; }
+    .boot-screen.safe { background: #000; }
+    .boot-screen.safe .shutdown-bar { display: none; }
+    .boot-screen.safe .shutdown-panel {
+      animation: none; background: none; gap: .6rem;
+    }
+    .boot-screen.safe .shutdown-logo { display: none; }
+    .boot-screen.safe .shutdown-hint {
+      color: #ffb000; font-family: Tahoma, sans-serif;
+      font-weight: 700; font-size: 1.6rem; text-align: center;
+      text-shadow: 1px 1px 2px #000; line-height: 1.4; white-space: pre-line;
+    }
+    .boot-screen.safe .shutdown-caption { color: #d6b87a; }
+
+    /* ── DESKTOP ICONS ── */
+    .desktop-icons {
+      position: fixed; top: 14px; left: 14px; z-index: 1;
+      display: flex; flex-direction: column; gap: 1.1rem;
+    }
+    .desktop-icon {
+      display: flex; flex-direction: column; align-items: center; gap: .3rem;
+      width: 78px;
+      background: none; border: none; cursor: pointer;
+      font-family: Tahoma, sans-serif;
+      padding: .35rem .2rem;
+      border-radius: 3px;
+    }
+    .desktop-icon:hover, .desktop-icon:focus-visible { background: rgba(255,255,255,.15); outline: 1px dotted rgba(255,255,255,.5); }
+    .desktop-icon-glyph {
+      font-size: 1.8rem;
+      filter: drop-shadow(1px 2px 2px rgba(0,0,0,.5));
+    }
+    .desktop-icon-label {
+      font-size: .72rem; color: #fff;
+      text-shadow: 1px 1px 2px rgba(0,0,0,.8);
+      text-align: center; line-height: 1.2;
+    }
+    @media (max-width: 1080px) {
+      .desktop-icons { display: none; }
+    }
+
+    /* ── MOBILE SHELL ── */
+    .mobile-shell {
+      display: none;
+      position: fixed; inset: 0 0 34px; z-index: 1;
+      flex-direction: column;
+      overflow-y: auto;
+    }
+    .mobile-shell-header {
+      flex-shrink: 0;
+      display: flex; align-items: center; gap: .8rem;
+      padding: 1.6rem 1.2rem 1.1rem;
+    }
+    .mobile-shell-header img {
+      width: 52px; height: 52px; border-radius: 6px;
+      border: 2px solid rgba(255,255,255,.85);
+      box-shadow: 1px 2px 6px rgba(0,0,0,.4);
+    }
+    .mobile-shell-heading { display: flex; flex-direction: column; color: #fff; }
+    .mobile-shell-heading b { font-size: 1.2rem; text-shadow: 1px 1px 2px rgba(0,0,0,.4); }
+    .mobile-shell-heading span { font-size: .8rem; opacity: .85; text-shadow: 1px 1px 2px rgba(0,0,0,.4); }
+    .mobile-shell-list {
+      flex: 1;
+      display: flex; flex-direction: column; gap: .6rem;
+      padding: 0 1rem 1.5rem;
+    }
+    .mobile-shell-item {
+      display: flex; align-items: center; gap: 1rem;
+      width: 100%; min-height: 58px;
+      padding: .8rem 1.1rem;
+      background: rgba(255,255,255,.92);
+      border: 1px solid rgba(255,255,255,.6);
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,.25);
+      font-family: Tahoma, sans-serif; font-size: 1.05rem; font-weight: 700; color: var(--text);
+      cursor: pointer; text-align: left;
+    }
+    .mobile-shell-item:active { background: var(--accent-dim); }
+    .msi-icon { font-size: 1.6rem; flex-shrink: 0; }
+
+    /* ── START MENU ── */
+    .start-menu {
+      position: fixed; left: 4px; bottom: 36px; z-index: 5000;
+      width: 330px;
+      display: flex; flex-direction: column;
+      border-radius: 10px 10px 6px 6px;
+      overflow: hidden;
+      box-shadow: 3px 3px 14px rgba(0,0,0,.5), 0 0 0 1px rgba(255,255,255,.6) inset;
+      border: 2px solid #0a3faa;
+      transform-origin: bottom left;
+      transform: scale(.95); opacity: 0; pointer-events: none;
+      transition: transform .12s ease, opacity .12s ease;
+    }
+    .start-menu.open { transform: scale(1); opacity: 1; pointer-events: auto; }
+    .start-menu-header {
+      position: relative;
+      display: flex; align-items: center; gap: .65rem;
+      padding: .55rem .65rem .7rem;
+      background: linear-gradient(180deg,#4d9bfb 0%,#2f7ff5 12%,#1657d0 55%,#0b3fa8 100%);
+      color: #fff;
+    }
+    .start-menu-header::after {
+      content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 4px;
+      background: linear-gradient(180deg, rgba(0,0,0,.18), rgba(0,0,0,0));
+    }
+    .start-menu-header img {
+      width: 44px; height: 44px; border-radius: 4px;
+      border: 2px solid #fff;
+      box-shadow: 1px 1px 3px rgba(0,0,0,.5);
+    }
+    .start-menu-header b {
+      font-size: .95rem; font-weight: 700;
+      text-shadow: 1px 1px 1px rgba(0,0,0,.5);
+      letter-spacing: .2px;
+    }
+    .start-menu-body { display: flex; background: #fff; }
+    .start-menu-left { flex: 1.35; padding: .5rem 0 .35rem; }
+    .start-menu-right {
+      flex: 1; padding: .5rem 0 .35rem;
+      background: linear-gradient(90deg,#dbe7fa,#d3e1f8);
+      border-left: 1px solid #b8c9e8;
+    }
+    .start-menu-item {
+      display: flex; align-items: center; gap: .6rem;
+      width: 100%;
+      padding: .32rem .7rem;
+      background: none; border: 1px solid transparent; text-decoration: none;
+      font-family: Tahoma, sans-serif; font-size: .78rem; color: var(--text);
+      cursor: pointer; text-align: left;
+    }
+    .start-menu-item:hover {
+      background: linear-gradient(180deg,#3d94f6,#1657d0);
+      border-color: #0b3fa8;
+      color: #fff;
+    }
+    .start-menu-item span.smi-icon { font-size: 1.05rem; width: 1.4rem; text-align: center; flex-shrink: 0; }
+    .start-menu-item-pinned { padding: .4rem .7rem; }
+    .start-menu-item-pinned span.smi-icon { font-size: 1.5rem; width: 1.7rem; }
+    .start-menu-item-pinned .smi-text { display: flex; flex-direction: column; line-height: 1.15; }
+    .start-menu-item-pinned .smi-title { font-weight: 700; }
+    .start-menu-item-pinned .smi-sub { font-size: .68rem; color: var(--muted); }
+    .start-menu-item-pinned:hover .smi-sub { color: #dce8ff; }
+    .start-menu-divider {
+      height: 1px; margin: .35rem .6rem;
+      background: #d3cfc0;
+      box-shadow: 0 1px 0 #fff;
+    }
+    .start-menu-divider-right { background: #aebedb; box-shadow: 0 1px 0 #eef4ff; }
+    .start-menu-allprograms {
+      background: linear-gradient(180deg,#f2b34d,#e08e1a 55%,#c97709);
+      border-top: 1px solid #a86505;
+      padding: 0;
+    }
+    .start-menu-allprograms-btn {
+      display: flex; align-items: center; gap: .55rem;
+      width: 100%; padding: .35rem .7rem;
+      background: none; border: none;
+      font-family: Tahoma, sans-serif; font-weight: 700; font-size: .78rem;
+      color: #fff; text-shadow: 1px 1px 1px rgba(0,0,0,.35);
+      cursor: pointer; text-align: left;
+    }
+    .start-menu-allprograms-btn:hover { background: rgba(255,255,255,.18); }
+    .start-menu-allprograms-btn .smi-icon { font-size: 1.05rem; width: 1.4rem; text-align: center; }
+    .start-menu-allprograms-btn .ap-arrow { margin-left: auto; font-size: .65rem; letter-spacing: -2px; }
+    .start-menu-footer {
+      display: flex; justify-content: flex-end; gap: .5rem;
+      padding: .5rem .7rem;
+      background: var(--silver);
+      border-top: 1px solid #b8b3a0;
+    }
+    .start-menu-footer button {
+      display: flex; align-items: center; gap: .4rem;
+      font-family: Tahoma, sans-serif; font-size: .75rem;
+      padding: .3rem .6rem .3rem .3rem;
+      background: linear-gradient(180deg,#fefefe,#ece9d8 60%,#d4d0c8);
+      border: 1px solid #8f8f8f; border-radius: 3px;
+      cursor: pointer;
+    }
+    .start-menu-footer button:hover { border-color: var(--accent); }
+    .footer-icon {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 1.15rem; height: 1.15rem; border-radius: 50%;
+      font-size: .7rem; flex-shrink: 0;
+      box-shadow: inset 0 0 0 1px rgba(0,0,0,.25);
+    }
+    .footer-icon-blue  { background: radial-gradient(circle at 35% 30%,#7fb4ff,#1657d0); }
+    .footer-icon-gray  { background: radial-gradient(circle at 35% 30%,#eee,#9a9a9a); }
+    .footer-icon-red   { background: radial-gradient(circle at 35% 30%,#ff8a6b,#c02b0e); }
+
+    /* ── WINDOW MANAGER (minimize / maximize / close) ── */
+    .card.wm-maximized {
+      position: fixed !important;
+      inset: 6px 6px 40px !important;
+      width: auto !important; height: auto !important;
+      transform: none !important;
+      z-index: 400;
+      max-width: none;
+    }
+    .card.wm-maximized .grid { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+    .card.wm-closed { display: none !important; }
+    .title-bar-controls button { cursor: pointer; }
+    .taskbar-item-window { position: relative; }
+    .taskbar-item-window.active { background: rgba(255,255,255,.3); border-color: rgba(255,255,255,.4); }
+    .card.window .title-bar { cursor: default; touch-action: none; }
+    .card.window.wm-draggable .title-bar { cursor: grab; }
+    .card.window.wm-dragging .title-bar { cursor: grabbing; }
+    .card.window.wm-dragging { user-select: none; }
+    .wm-resize-handle {
+      position: absolute; right: 0; bottom: 0;
+      width: 16px; height: 16px;
+      cursor: nwse-resize; z-index: 2;
+      background:
+        linear-gradient(135deg, transparent 0 40%, #8a8a8a 40% 46%, transparent 46% 54%, #8a8a8a 54% 60%, transparent 60%),
+        linear-gradient(135deg, transparent 0 65%, #8a8a8a 65% 71%, transparent 71% 79%, #8a8a8a 79% 85%, transparent 85%);
+    }
+    .card.wm-maximized .wm-resize-handle { display: none; }
+    body.wm-no-select { user-select: none; -webkit-user-select: none; }
+
+    /* ── EXPLORER ── */
+    .explorer-toolbar { flex-wrap: nowrap; }
+    .explorer-toolbar .btn { min-width: unset; padding: .2rem .5rem; font-size: .8rem; }
+    .explorer-toolbar .btn:disabled { opacity: .4; cursor: default; }
+    .explorer-address {
+      flex: 1; display: flex; align-items: center; gap: .3rem;
+      background: #fff; border: 1px solid #7f9db9; padding: .2rem .5rem;
+      font-family: Tahoma, sans-serif; font-size: .78rem; color: var(--text);
+      overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+    }
+    .explorer-toolbar select {
+      height: unset; font-size: .78rem; padding: .2rem 1.4rem .2rem .4rem;
+      background-position: top 3px right 2px;
+    }
+    .explorer-pane {
+      flex: 1; min-height: 260px; max-height: 46vh; overflow: auto;
+      background: #fff; border: 1px solid #a8c4e0; padding: .6rem;
+    }
+    .explorer-pane.view-icons {
+      display: flex; flex-wrap: wrap; align-content: flex-start; gap: .3rem;
+    }
+    .explorer-icon {
+      display: flex; flex-direction: column; align-items: center; gap: .25rem;
+      width: 84px; padding: .4rem .2rem;
+      background: none; border: 1px solid transparent; border-radius: 2px;
+      font-family: Tahoma, sans-serif; font-size: .72rem; color: var(--text);
+      cursor: pointer; text-align: center;
+    }
+    .explorer-icon-glyph { font-size: 1.8rem; }
+    .explorer-icon-label { word-break: break-word; line-height: 1.15; }
+    .explorer-icon:hover { background: var(--accent-dim); }
+    .explorer-icon.selected { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .explorer-pane.view-details { display: block; }
+    .explorer-row {
+      display: grid; grid-template-columns: 1fr 140px; gap: .5rem;
+      padding: .25rem .4rem;
+      font-family: Tahoma, sans-serif; font-size: .76rem;
+      border-bottom: 1px solid #eee;
+      cursor: pointer;
+    }
+    .explorer-row.explorer-head { font-weight: 700; color: var(--muted); border-bottom: 1px solid #b8b3a0; cursor: default; }
+    .explorer-row:hover:not(.explorer-head) { background: var(--accent-dim); }
+    .explorer-row.selected { background: var(--accent); color: #fff; }
+    .explorer-empty { padding: 1rem; color: var(--muted); font-size: .8rem; font-style: italic; }
+
+    /* ── CONTEXT MENU ── */
+    .xp-context-menu {
+      position: fixed; z-index: 6000;
+      min-width: 160px;
+      background: #fff; border: 1px solid #7f7f7f;
+      box-shadow: 2px 2px 8px rgba(0,0,0,.4);
+      padding: 2px;
+      font-family: Tahoma, sans-serif; font-size: .8rem;
+    }
+    .xp-context-item {
+      display: block; width: 100%;
+      padding: .3rem .8rem; text-align: left;
+      background: none; border: none; min-width: unset;
+      cursor: pointer; color: var(--text);
+    }
+    .xp-context-item:hover { background: var(--accent); color: #fff; }
+    .xp-context-sep { height: 1px; margin: 3px 4px; background: #ddd; }
+
+    /* ── INTERNET EXPLORER ── */
+    .ie-page { flex: 1; min-height: 260px; max-height: 46vh; overflow: auto; background: #fff; padding: .9rem; }
+    .ie-links { display: flex; flex-wrap: wrap; gap: .5rem; }
+    .ie-link {
+      display: flex; align-items: center; gap: .5rem;
+      padding: .5rem .8rem;
+      font-family: Tahoma, sans-serif; font-size: .8rem; color: var(--text);
+      background: linear-gradient(180deg,#fefefe,#ece9d8 60%,#d4d0c8);
+      border: 1px solid #8f8f8f; border-radius: 3px; cursor: pointer;
+    }
+    .ie-link:hover { border-color: var(--accent); }
+    .ie-link-icon { font-size: 1.1rem; }
+    .ie-redirect { display: flex; flex-direction: column; align-items: center; gap: .6rem; padding: 2rem 0; text-align: center; }
+    .ie-redirect-icon { font-size: 2.2rem; }
+    .ie-redirect p { font-family: Tahoma, sans-serif; font-size: .82rem; color: var(--muted); word-break: break-all; }
+
+    /* ── COMMAND PROMPT ── */
+    .cmd-screen {
+      flex: 1; min-height: 260px; max-height: 46vh; overflow-y: auto;
+      background: #000; color: #ccc;
+      font-family: 'Perfect DOS VGA 437 Win', 'JetBrains Mono', monospace;
+      font-size: .95rem; line-height: 1.4;
+      padding: .6rem .7rem;
+    }
+    .cmd-inputrow {
+      display: flex; align-items: center; gap: .4rem;
+      background: #000; padding: 0 .7rem .6rem;
+    }
+    .cmd-inputrow span {
+      font-family: 'Perfect DOS VGA 437 Win', 'JetBrains Mono', monospace;
+      font-size: .95rem; color: #ccc; white-space: nowrap;
+    }
+    .cmd-inputrow input {
+      flex: 1; background: #000; border: none; outline: none;
+      color: #ccc; font-family: 'Perfect DOS VGA 437 Win', 'JetBrains Mono', monospace;
+      font-size: .95rem; padding: 0;
+    }
+
+    /* ── TASK MANAGER ── */
+    .tm-section { padding: .5rem 0; }
+    .tm-section-title { font-size: .78rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; margin-bottom: .4rem; }
+    .tm-apps { max-height: 32vh; overflow-y: auto; border: 1px solid #a8c4e0; background: #fff; }
+    .tm-row {
+      display: grid; grid-template-columns: 1fr 1fr auto; align-items: center; gap: .5rem;
+      padding: .35rem .5rem; font-family: Tahoma, sans-serif; font-size: .78rem;
+      border-bottom: 1px solid #eee;
+    }
+    .tm-row-status { color: var(--muted); font-size: .72rem; }
+    .tm-row .btn { min-width: unset; padding: .15rem .5rem; font-size: .72rem; }
+    .tm-perf-row { display: flex; align-items: center; gap: .6rem; margin-bottom: .5rem; }
+    .tm-perf-label { width: 80px; font-family: Tahoma, sans-serif; font-size: .78rem; flex-shrink: 0; }
+    .tm-perf-bar { flex: 1; height: 12px; background: #000; border: 1px solid #666; overflow: hidden; }
+    .tm-perf-fill { height: 100%; transition: width .5s ease; }
+    .tm-perf-cpu { background: repeating-linear-gradient(90deg,#1ee01e 0 2px,#0a0 2px 3px); }
+    .tm-perf-mem { background: repeating-linear-gradient(90deg,#ffb400 0 2px,#a06a00 2px 3px); }
+    .tm-perf-val { width: 190px; flex-shrink: 0; font-family: 'JetBrains Mono', monospace; font-size: .72rem; color: var(--muted); }
+
+    /* ── CONTROL PANEL ── */
+    .cp-intro { font-size: .78rem; color: var(--muted); margin-bottom: .8rem; }
+    .cp-group { margin-bottom: .8rem; }
+    .cp-row { display: flex; align-items: center; gap: .5rem; padding: .3rem 0; font-family: Tahoma, sans-serif; font-size: .82rem; cursor: pointer; }
+    .cp-danger { display: flex; align-items: center; gap: .7rem; padding-top: .4rem; border-top: 1px solid #ddd; }
+    .cp-danger-note { font-size: .72rem; color: var(--muted); }
+
+    /* ── ACCESSIBILITY OVERRIDES (Control Panel) ── */
+    .julianos-reduce-motion, .julianos-reduce-motion * { animation-duration: .001s !important; transition-duration: .001s !important; }
+    .julianos-high-contrast { filter: contrast(1.35) saturate(1.2); }
+    .julianos-high-contrast .window-body { background: #fff !important; }
+    .desktop-icons.julianos-icons-hidden { display: none !important; }
+
+    /* ── NOTIFICATIONS ── */
+    .notify-stack {
+      position: fixed; right: 8px; bottom: 42px; z-index: 7000;
+      display: flex; flex-direction: column-reverse; gap: .5rem;
+      pointer-events: none;
+    }
+    .notify-balloon {
+      position: relative; pointer-events: auto;
+      width: min(280px, 78vw);
+      background: linear-gradient(180deg,#fffce0,#ffefa8);
+      border: 1px solid #d8b400;
+      box-shadow: 2px 3px 10px rgba(0,0,0,.4);
+      padding: .6rem .7rem .7rem;
+      opacity: 0; transform: translateY(12px) scale(.97);
+      transition: opacity .25s ease, transform .25s ease;
+    }
+    .notify-balloon.notify-in { opacity: 1; transform: translateY(0) scale(1); }
+    .notify-balloon.notify-out { opacity: 0; transform: translateY(6px) scale(.98); }
+    .notify-tip {
+      position: absolute; right: 18px; bottom: -8px;
+      width: 14px; height: 14px;
+      background: #ffefa8; border-right: 1px solid #d8b400; border-bottom: 1px solid #d8b400;
+      transform: rotate(45deg);
+    }
+    .notify-head { display: flex; align-items: center; gap: .4rem; margin-bottom: .3rem; }
+    .notify-icon { font-size: 1.1rem; }
+    .notify-title { flex: 1; font-family: Tahoma, sans-serif; font-weight: 700; font-size: .82rem; color: #4a3c00; }
+    .notify-close { background: none; border: none; min-width: unset; padding: 0 .2rem; font-size: 1rem; line-height: 1; cursor: pointer; color: #4a3c00; }
+    .notify-body { font-family: Tahoma, sans-serif; font-size: .78rem; color: #4a3c00; }
+
+    /* ── ACHIEVEMENTS ── */
+    .ach-list { max-height: 40vh; overflow-y: auto; }
+    .ach-row {
+      display: flex; align-items: flex-start; gap: .6rem;
+      padding: .5rem .2rem; border-bottom: 1px solid #eee;
+      font-family: Tahoma, sans-serif; opacity: .55;
+    }
+    .ach-row.ach-done { opacity: 1; }
+    .ach-check { font-size: 1.1rem; flex-shrink: 0; line-height: 1.3; }
+    .ach-text { display: flex; flex-direction: column; font-size: .82rem; }
+    .ach-desc { font-size: .72rem; color: var(--muted); }
+
+    /* ── EASTER EGGS ── */
+    @keyframes julianos-konami-spin-kf { from { filter: hue-rotate(0deg); } to { filter: hue-rotate(360deg); } }
+    .julianos-konami-spin { animation: julianos-konami-spin-kf 1.2s linear; }
+    .miku-exe {
+      display: flex; flex-direction: column; align-items: center; gap: .8rem;
+      padding: 2rem 1rem; text-align: center;
+      background: #000; color: #4dd8ff;
+    }
+    .miku-exe-glow { font-size: 3rem; animation: julianos-konami-spin-kf 3s linear infinite; }
+    .miku-exe p { font-family: 'JetBrains Mono', monospace; font-size: .85rem; line-height: 1.6; }
+    .bsod {
+      position: fixed; inset: 0; z-index: 9998;
+      background: #0000aa; color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      padding: 3rem; cursor: pointer;
+    }
+    .bsod-text { max-width: 620px; font-family: 'Perfect DOS VGA 437 Win', monospace; font-size: 1.1rem; line-height: 1.7; }
+
+    /* ── SORT / FILTER BAR ── */
+    .xp-addressbar { flex-wrap: wrap; }
+    .xp-filterbar { display: flex; align-items: center; gap: .35rem; margin-left: auto; }
+    .xp-filterbar select {
+      font-family: Tahoma, sans-serif; font-size: .74rem;
+      padding: .15rem .3rem;
+      border: 1px solid #8f8f8f; border-radius: 2px;
+      background: #fff; color: var(--text);
+    }
+    .xp-filterbar input[type="search"] {
+      font-family: Tahoma, sans-serif; font-size: .74rem;
+      padding: .15rem .3rem;
+      border: 1px solid #8f8f8f; border-radius: 2px;
+      background: #fff; color: var(--text);
+      width: 9rem;
+    }
+
+    /* ── SOUND TOGGLE ── */
+    .sound-toggle {
+      display: flex; align-items: center; justify-content: center;
+      width: 25px; height: 25px;
+      background: none; border: none; cursor: pointer;
+      font-size: .85rem;
+      flex-shrink: 0;
+    }
+    .sound-toggle:hover { background: rgba(255,255,255,.15); border-radius: 3px; }
+
+    /* ── MESSAGE BOX ── */
+    .msgbox-overlay {
+      position: fixed; inset: 0; z-index: 4000;
+      background: rgba(0,0,0,.35);
+      display: flex; align-items: center; justify-content: center;
+      padding: 1rem;
+    }
+    .msgbox { width: min(320px, 100%); box-shadow: 3px 4px 20px rgba(0,0,0,.6); }
+    .msgbox .window-body { gap: .9rem; }
+    .msgbox p { font-size: .82rem; color: #333; }
+
+    .visually-hidden {
+      position: absolute; width: 1px; height: 1px;
+      overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap;
+    }
+
+    /* ── GAME WINDOWS ── */
+    .game-window {
+      position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      width: min(94vw, var(--game-w, 480px));
+      z-index: 3500;
+    }
+    .game-window .game-body {
+      overflow: auto;
+      max-height: 82vh;
+      align-items: stretch;
+    }
+    /* XP app menu bar and status bar for the miniprograms */
+    .app-menubar {
+      display: flex; align-items: center; gap: .1rem;
+      padding: 2px 3px;
+      background: #ece9d8;
+      border-bottom: 1px solid #d4d0c8;
+      flex-wrap: wrap;
+      font-size: .78rem;
+    }
+    .app-menubar > span {
+      padding: 2px 7px; cursor: pointer; color: #222; border-radius: 2px;
+    }
+    .app-menubar > span:hover { background: #3d94f6; color: #fff; }
+    .game-window .status-bar { margin-top: auto; }
+    /* Canvas sizing so Paint / Media Player fit their windows */
+    .game-window canvas { max-width: 100%; height: auto; }
+    .game-toolbar {
+      display: flex; align-items: center; flex-wrap: wrap; gap: .5rem;
+      font-size: .82rem;
+    }
+    .game-launcher-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+      gap: .75rem;
+      padding: .5rem;
+    }
+    .game-launcher-icon {
+      display: flex; flex-direction: column; align-items: center; gap: .35rem;
+      background: none; border: none; cursor: pointer;
+      padding: .6rem .3rem; border-radius: 4px;
+      font-family: Tahoma, sans-serif;
+    }
+    .game-launcher-icon:hover { background: var(--accent-dim); }
+    .game-launcher-icon .glyph { font-size: 2rem; }
+    .game-launcher-icon .label { font-size: .75rem; color: var(--text); text-align: center; }
+    .game-status { font-size: .82rem; color: var(--muted); min-height: 1.2em; }
+    .game-board { display: grid; gap: 2px; margin: 0 auto; }
+    .game-cell {
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'JetBrains Mono', monospace; font-weight: 700;
+      cursor: pointer; user-select: none;
+      background: #ece9d8; border: 1px solid #b8b3a0;
+    }
+    .game-cell:hover { background: #dce8fb; }
+    /* Field styling for toolbar inputs/selects */
+    .game-toolbar input[type="file"] { font-family: Tahoma, sans-serif; font-size: .75rem; }
+    .game-toolbar textarea { font-family: 'JetBrains Mono', monospace; }
+    .field-label {
+      display: inline-flex; align-items: center; gap: .4rem;
+      font-family: Tahoma, sans-serif; font-size: .78rem;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .cloud-1, .cloud-2, .hero-avatar, .tray-colon, .boot-bar-fill {
+        animation: none;
+      }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 600px) {
+      .hero-body { flex-direction: column !important; text-align: center; }
+      .hero-links { justify-content: center; }
+      .hero-bio { margin: 0 auto; }
+      .taskbar-item span.item-label { display: none; }
+      .start-menu { width: calc(100vw - 16px); left: 8px; }
+      .card.wm-maximized { inset: 4px 4px 40px !important; }
+
+      /* Mobile shell is the landing screen; every window (including the
+         two content windows, opened on demand from the shell) fills the
+         viewport instead of floating as a small draggable panel — no
+         point offering drag/resize on a phone, so both are neutralized
+         by simply not letting inline position/size styles take effect. */
+      .mobile-shell { display: flex; }
+      .card.window.wm-toplevel:not(.wm-closed) {
+        position: fixed !important; inset: 0 !important;
+        width: auto !important; height: auto !important;
+        max-width: none !important; margin: 0 !important; transform: none !important;
+        border-radius: 0;
+      }
+      .wm-resize-handle { display: none !important; }
+    }
+  </style>
+  <noscript><style>.boot-screen, .spinner, .js-only { display: none; }</style></noscript>
+</head>
+<body>
+
+  <div class="boot-screen phase-boot" id="boot-screen">
+    <!-- POST/Boot stage -->
+    <div class="boot-stage boot-stage-boot">
+      <div class="boot-logo-wrap">
+        <svg class="boot-flag" width="70" height="70" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+          <path fill="#f25022" d="M1 1l6 .5V7H1z"/>
+          <path fill="#7fba00" d="M8 1.5L15 1v6H8z"/>
+          <path fill="#00a4ef" d="M1 8h6v6.5L1 15z"/>
+          <path fill="#ffb900" d="M8 8h7l-.5 6.5L8 14.5z"/>
+        </svg>
+        <div class="boot-wordmark"><small>Migusoft&reg;</small><b>Aperture</b><i>XD</i></div>
+      </div>
+      <div class="boot-bar"><span></span><span></span><span></span></div>
+      <div class="boot-caption" id="boot-caption">Starting up&hellip;</div>
+      <div class="boot-footer">
+        <span>Copyright &copy; Migusoft Corporation</span>
+        <span class="boot-footer-brand">Migusoft</span>
+      </div>
+    </div>
+
+    <!-- Login / Welcome stage -->
+    <div class="boot-stage boot-stage-login">
+      <div class="xp-login-top"></div>
+      <div class="xp-login-body">
+        <div class="xp-login-left">
+          <div class="xp-login-logo">
+            <svg width="52" height="52" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+              <path fill="#f25022" d="M1 1l6 .5V7H1z"/>
+              <path fill="#7fba00" d="M8 1.5L15 1v6H8z"/>
+              <path fill="#00a4ef" d="M1 8h6v6.5L1 15z"/>
+              <path fill="#ffb900" d="M8 8h7l-.5 6.5L8 14.5z"/>
+            </svg>
+            <div class="xp-login-logo-text"><small>Migusoft&reg;</small><b>Aperture</b><i>XD</i></div>
+          </div>
+          <p class="xp-login-hint">To begin, click your user name</p>
+        </div>
+        <div class="xp-login-divider"></div>
+        <div class="xp-login-right">
+          <button class="login-user" id="login-user">
+            <img class="login-avatar" src="assets/tbj-256.png" alt="">
+            <span class="login-user-info">
+              <span class="login-user-name">TheBooleanJulian</span>
+              <span class="login-user-sub">Administrator</span>
+            </span>
+          </button>
+        </div>
+      </div>
+      <div class="login-footer">
+        <button class="xp-login-shutdown" data-action="shutdown">
+          <span class="xp-power-icon">&#9210;</span> Turn off computer
+        </button>
+        <p class="xp-login-note">After you sign in, you can explore my projects and games.</p>
+      </div>
+    </div>
+
+    <!-- Shutdown / Restart stage -->
+    <div class="boot-stage boot-stage-shutdown">
+      <div class="shutdown-bar shutdown-bar-top"></div>
+      <div class="shutdown-panel" id="shutdown-box">
+        <svg class="shutdown-logo" width="64" height="64" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+          <path fill="#f25022" d="M1 1l6 .5V7H1z"/>
+          <path fill="#7fba00" d="M8 1.5L15 1v6H8z"/>
+          <path fill="#00a4ef" d="M1 8h6v6.5L1 15z"/>
+          <path fill="#ffb900" d="M8 8h7l-.5 6.5L8 14.5z"/>
+        </svg>
+        <div class="shutdown-hint" id="shutdown-hint">Aperture XD is shutting down&hellip;</div>
+        <div class="shutdown-caption" id="shutdown-caption">Please wait while your session is ending.</div>
+      </div>
+      <div class="shutdown-bar shutdown-bar-bottom"></div>
+    </div>
+  </div>
+
+  <div class="cloud cloud-1"></div>
+  <div class="cloud cloud-2"></div>
+
+  <div class="desktop-icons">
+    <button class="desktop-icon" id="icon-mycomputer" title="Double-click to open">
+      <span class="desktop-icon-glyph">&#128421;&#65039;</span>
+      <span class="desktop-icon-label">My Computer</span>
+    </button>
+    <button class="desktop-icon" id="icon-projects" title="Double-click to open">
+      <span class="desktop-icon-glyph">&#128193;</span>
+      <span class="desktop-icon-label">My Projects</span>
+    </button>
+    <button class="desktop-icon" id="icon-github" title="Double-click to open">
+      <span class="desktop-icon-glyph">&#128025;</span>
+      <span class="desktop-icon-label">GitHub</span>
+    </button>
+    <button class="desktop-icon" id="icon-iexplorer" title="Double-click to open">
+      <span class="desktop-icon-glyph">&#127760;</span>
+      <span class="desktop-icon-label">Internet Explorer</span>
+    </button>
+    <button class="desktop-icon" id="icon-games" title="Double-click to open">
+      <span class="desktop-icon-glyph">&#127918;</span>
+      <span class="desktop-icon-label">Games</span>
+    </button>
+    <button class="desktop-icon" id="icon-notepad" title="Double-click to open">
+      <span class="desktop-icon-glyph">&#128221;</span>
+      <span class="desktop-icon-label">Notepad</span>
+    </button>
+    <button class="desktop-icon" id="icon-paint" title="Double-click to open">
+      <span class="desktop-icon-glyph">&#127912;</span>
+      <span class="desktop-icon-label">Paint</span>
+    </button>
+    <button class="desktop-icon" id="icon-mediaplayer" title="Double-click to open">
+      <span class="desktop-icon-glyph">&#127925;</span>
+      <span class="desktop-icon-label">Media Player</span>
+    </button>
+    <button class="desktop-icon" id="icon-recyclebin" title="Double-click to open">
+      <span class="desktop-icon-glyph">&#128465;&#65039;</span>
+      <span class="desktop-icon-label">Recycle Bin</span>
+    </button>
+  </div>
+
+  <!-- MOBILE SHELL (phone-width landing screen — not a shrunk desktop) -->
+  <div class="mobile-shell" id="mobile-shell">
+    <div class="mobile-shell-header">
+      <img src="assets/tbj-256.png" alt="">
+      <div class="mobile-shell-heading">
+        <b>The Boolean Julian</b>
+        <span>Tap to explore JulianOS</span>
+      </div>
+    </div>
+    <div class="mobile-shell-list">
+      <button class="mobile-shell-item" data-launch="aboutme"><span class="msi-icon">&#128421;&#65039;</span><span class="msi-label">About Me</span></button>
+      <button class="mobile-shell-item" data-launch="projects"><span class="msi-icon">&#128193;</span><span class="msi-label">My Projects</span></button>
+      <button class="mobile-shell-item" data-launch="games"><span class="msi-icon">&#127918;</span><span class="msi-label">Games</span></button>
+      <button class="mobile-shell-item" data-launch="github"><span class="msi-icon">&#128025;</span><span class="msi-label">GitHub</span></button>
+      <button class="mobile-shell-item" data-launch="iexplorer"><span class="msi-icon">&#127760;</span><span class="msi-label">Internet Explorer</span></button>
+      <button class="mobile-shell-item" data-launch="mycomputer"><span class="msi-icon">&#128421;&#65039;</span><span class="msi-label">My Computer</span></button>
+      <button class="mobile-shell-item" data-launch="notepad"><span class="msi-icon">&#128221;</span><span class="msi-label">Notepad</span></button>
+      <button class="mobile-shell-item" data-launch="mediaplayer"><span class="msi-icon">&#127925;</span><span class="msi-label">Media Player</span></button>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <div class="hero-wrap">
+    <div class="card window wm-toplevel hero-window" id="window-hero">
+      <div class="title-bar">
+        <div class="title-bar-text"><span class="xp-icon">&#128421;&#65039;</span> AboutMe.exe</div>
+        <div class="title-bar-controls">
+          <button aria-label="Minimize"></button>
+          <button aria-label="Maximize"></button>
+          <button aria-label="Close"></button>
+        </div>
+      </div>
+      <div class="window-body hero-body">
+        <img
+          class="hero-avatar"
+          src="assets/tbj-256.png"
+          alt="TheBooleanJulian avatar"
+        >
+        <div class="hero-text">
+          <h1>The <span>Boolean</span> Julian</h1>
+          <p class="hero-subtitle" id="hero-subtitle">// NUS Engineering &middot; Singapore</p>
+          <p class="hero-bio" id="hero-bio">Hello, Sekai. Building Miku, one day at a time. I make Telegram bots, web apps, and the occasional automation tool.</p>
+          <div class="hero-links" id="hero-links">
+            <a class="btn btn-primary" href="https://github.com/TheBooleanJulian" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.418 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.009-.868-.013-1.703-2.782.604-3.369-1.34-3.369-1.34-.454-1.155-1.11-1.463-1.11-1.463-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0 1 12 6.836a9.59 9.59 0 0 1 2.504.337c1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C19.138 20.163 22 16.418 22 12c0-5.523-4.477-10-10-10z"/></svg>
+              GitHub
+            </a>
+            <a class="btn" href="https://www.linkedin.com/in/juliancheungjunyan/" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+              LinkedIn
+            </a>
+            <a class="btn" href="https://juliancheung.com/" target="_blank" rel="noopener">&#127760; juliancheung.com</a>
+            <a class="btn" href="https://thebooleanjulian.dev/" target="_blank" rel="noopener">&#128187; thebooleanjulian.dev</a>
+            <a class="btn" href="https://accurova.com/" target="_blank" rel="noopener">&#128248; Accurova</a>
+            <a class="btn" href="https://xymiku39.com/" target="_blank" rel="noopener">&#127925; xymiku39</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROJECTS (dynamically populated) -->
+  <section id="projects">
+    <div class="card window wm-toplevel" id="window-projects">
+      <div class="title-bar">
+        <div class="title-bar-text"><span class="xp-icon">&#128193;</span> My Projects</div>
+        <div class="title-bar-controls">
+          <button aria-label="Minimize"></button>
+          <button aria-label="Maximize"></button>
+          <button aria-label="Close"></button>
+        </div>
+      </div>
+      <div class="xp-addressbar">
+        <span>&#128193;</span> Address: <b>C:\Users\TheBooleanJulian\Repositories</b>
+        <div class="xp-filterbar">
+          <label for="repo-search" class="visually-hidden">Search repos</label>
+          <input type="search" id="repo-search" placeholder="Search projects...">
+          <label for="sort-select" class="visually-hidden">Sort</label>
+          <select id="sort-select">
+            <option value="updated">Sort: Recently updated</option>
+            <option value="stars">Sort: Stars</option>
+            <option value="name">Sort: Name (A-Z)</option>
+          </select>
+          <label for="lang-select" class="visually-hidden">Filter by language</label>
+          <select id="lang-select">
+            <option value="">All languages</option>
+          </select>
+        </div>
+      </div>
+      <div class="window-body">
+        <div class="section-header">
+          <h2 class="section-title">Projects</h2>
+          <div class="section-line"></div>
+          <span class="section-count" id="repo-count"></span>
+        </div>
+        <menu role="tablist" id="category-tabs" aria-label="Project categories"></menu>
+        <article role="tabpanel" id="repo-panel">
+          <div class="grid" id="repo-grid">
+            <div class="state-msg">
+              <div class="spinner"></div><br>
+              <span class="js-only">Loading repos&hellip;</span>
+              <noscript>The project list needs JavaScript.
+                <a href="https://github.com/TheBooleanJulian?tab=repositories">Browse the projects on GitHub &rarr;</a></noscript>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Built with HTML &amp; CSS &middot; <a href="https://github.com/TheBooleanJulian/thebooleanjulian.github.io" target="_blank" rel="noopener">Source on GitHub</a></p>
+    <p style="margin-top:.3rem">&copy; 2026 The Boolean Julian &middot; Singapore</p>
+  </footer>
+
+  <div class="start-menu" id="start-menu">
+    <div class="start-menu-header">
+      <img src="assets/tbj-256.png" alt="">
+      <b>The Boolean Julian</b>
+    </div>
+    <div class="start-menu-body">
+      <div class="start-menu-left">
+        <button class="start-menu-item start-menu-item-pinned" data-action="open-hero">
+          <span class="smi-icon">&#128421;&#65039;</span>
+          <span class="smi-text"><span class="smi-title">About Me</span><span class="smi-sub">Who I am</span></span>
+        </button>
+        <button class="start-menu-item start-menu-item-pinned" data-action="open-projects">
+          <span class="smi-icon">&#128193;</span>
+          <span class="smi-text"><span class="smi-title">My Projects</span><span class="smi-sub">Browse my work</span></span>
+        </button>
+        <div class="start-menu-divider"></div>
+        <button class="start-menu-item" data-action="open-games"><span class="smi-icon">&#127918;</span> Games</button>
+        <button class="start-menu-item" data-action="open-iexplorer"><span class="smi-icon">&#127760;</span> Internet Explorer</button>
+        <a class="start-menu-item" href="https://github.com/TheBooleanJulian" target="_blank" rel="noopener"><span class="smi-icon">&#128025;</span> GitHub</a>
+        <a class="start-menu-item" href="https://www.linkedin.com/in/juliancheungjunyan/" target="_blank" rel="noopener"><span class="smi-icon">&#128188;</span> LinkedIn</a>
+      </div>
+      <div class="start-menu-right">
+        <button class="start-menu-item" data-action="open-mycomputer"><span class="smi-icon">&#128187;</span> My Computer</button>
+        <button class="start-menu-item" data-action="open-documents"><span class="smi-icon">&#128194;</span> My Documents</button>
+        <button class="start-menu-item" data-action="open-controlpanel"><span class="smi-icon">&#9881;&#65039;</span> Control Panel</button>
+        <div class="start-menu-divider start-menu-divider-right"></div>
+        <button class="start-menu-item" data-action="open-notepad"><span class="smi-icon">&#128221;</span> Notepad</button>
+        <button class="start-menu-item" data-action="open-paint"><span class="smi-icon">&#127912;</span> Paint</button>
+        <button class="start-menu-item" data-action="open-mediaplayer"><span class="smi-icon">&#127925;</span> Media Player</button>
+        <button class="start-menu-item" data-action="open-cmd"><span class="smi-icon">&#128421;&#65039;</span> Command Prompt</button>
+        <div class="start-menu-divider start-menu-divider-right"></div>
+        <button class="start-menu-item" data-action="recyclebin"><span class="smi-icon">&#128465;&#65039;</span> Recycle Bin</button>
+        <button class="start-menu-item" data-action="open-run"><span class="smi-icon">&#128190;</span> Run...</button>
+      </div>
+    </div>
+    <div class="start-menu-allprograms">
+      <button class="start-menu-allprograms-btn" data-action="open-projects">
+        <span class="smi-icon">&#128193;</span> All Programs <span class="ap-arrow">&#9658;&#9658;</span>
+      </button>
+    </div>
+    <div class="start-menu-footer">
+      <button data-action="log-off"><span class="footer-icon footer-icon-blue">&#128100;</span> Log Off</button>
+      <button data-action="restart"><span class="footer-icon footer-icon-gray">&#8635;</span> Restart</button>
+      <button data-action="shutdown"><span class="footer-icon footer-icon-red">&#9210;</span> Turn Off Computer</button>
+    </div>
+  </div>
+
+  <div class="taskbar">
+    <button class="start-btn" id="start-btn" aria-expanded="false">
+      <span class="start-icon" aria-hidden="true">
+        <svg width="16" height="16" viewBox="0 0 16 16" shape-rendering="crispEdges">
+          <path fill="#f25022" d="M1 1l6 .5V7H1z"/>
+          <path fill="#7fba00" d="M8 1.5L15 1v6H8z"/>
+          <path fill="#00a4ef" d="M1 8h6v6.5L1 15z"/>
+          <path fill="#ffb900" d="M8 8h7l-.5 6.5L8 14.5z"/>
+        </svg>
+      </span> start
+    </button>
+    <div class="taskbar-sep"></div>
+    <div class="taskbar-items" id="taskbar-items">
+      <button class="taskbar-item" data-launch="projects"><span>&#128193;</span><span class="item-label">Projects</span></button>
+      <button class="taskbar-item" data-launch="github"><span>&#128025;</span><span class="item-label">GitHub</span></button>
+    </div>
+    <div class="taskbar-tray">
+      <button class="sound-toggle" id="sound-toggle" title="Sound is off" aria-label="Toggle sound effects">&#128264;</button>
+      <button class="sound-toggle" id="show-desktop-btn" title="Show Desktop" aria-label="Show Desktop (minimize all windows)">&#128736;</button>
+      <button class="sound-toggle" id="achievements-btn" title="Achievements" aria-label="Open Achievements">&#127942;</button>
+      <span id="clock"></span>
+    </div>
+  </div>
+
+  <script src="os.js"></script>
+  <script src="notifications.js"></script>
+  <script src="fs.js"></script>
+  <script src="explorer.js"></script>
+  <script src="browser.js"></script>
+  <script src="cmd.js"></script>
+  <script src="taskmgr.js"></script>
+  <script src="controlpanel.js"></script>
+  <script src="achievements.js"></script>
+  <script src="easter-eggs.js"></script>
+  <script src="shell.js"></script>
+  <script src="persist.js"></script>
+  <script>
+    const GITHUB_USER = 'TheBooleanJulian';
+    const AVATAR_URL  = 'assets/tbj-256.png';
+
+    // GitHub language → CSS colour (github.com/ozh/github-colors)
+    const LANG_COLORS = {
+      JavaScript: '#f1e05a',
+      TypeScript: '#3178c6',
+      Python:     '#3572A5',
+      HTML:       '#e34c26',
+      CSS:        '#563d7c',
+      Shell:      '#89e051',
+      Go:         '#00ADD8',
+      Rust:       '#dea584',
+      Java:       '#b07219',
+      'C++':      '#f34b7d',
+      C:          '#555555',
+    };
+
+    // GitHub language → representative emoji icon
+    const LANG_ICONS = {
+      JavaScript: '&#128293;',
+      TypeScript: '&#128998;',
+      Python:     '&#128013;',
+      HTML:       '&#127760;',
+      CSS:        '&#127912;',
+      Shell:      '&#128187;',
+      Go:         '&#128039;',
+      Rust:       '&#9881;&#65039;',
+      Java:       '&#9749;',
+      'C++':      '&#9881;&#65039;',
+      C:          '&#9881;&#65039;',
+    };
+
+    function langIcon(lang) {
+      return LANG_ICONS[lang] ?? '&#128193;';
+    }
+
+    function thumbUrl(repo) {
+      return `https://opengraph.githubassets.com/1/${repo.full_name}`;
+    }
+
+    function langDot(lang) {
+      const color = lang ? (LANG_COLORS[lang] ?? '#888') : '#444';
+      return `<span class="lang-dot" style="background:${color}"></span>
+              <span class="lang-label">${lang ?? 'Unknown'}</span>`;
+    }
+
+    function starsEl(n) {
+      return n > 0 ? `<span class="star">&#9733; ${n}</span>` : '';
+    }
+
+    function forksEl(n) {
+      return n > 0 ? `<span class="star">&#127860; ${n}</span>` : '';
+    }
+
+    function issuesEl(n) {
+      return n > 0 ? `<span class="star">&#128027; ${n}</span>` : '';
+    }
+
+    // Cache of resolved README hero-image URLs, keyed by repo full_name,
+    // so re-sorting/filtering doesn't lose an already-found image or
+    // refetch the README again.
+    const heroImageCache = new Map();
+
+    function cardThumbSrc(repo) {
+      return heroImageCache.get(repo.full_name) || thumbUrl(repo);
+    }
+
+    const BADGE_HOST_RE = /(shields\.io|badge\.fury\.io|badgen\.net|img\.shields|github\.com\/[^/]+\/[^/]+\/(workflows|actions)\/|visitor-badge|forthebadge\.com)/i;
+
+    function extractReadmeImage(markdown) {
+      const imgRe = /!\[[^\]]*\]\(([^)\s]+)|<img[^>]+src=["']([^"']+)["']/gi;
+      let match;
+      while ((match = imgRe.exec(markdown)) !== null) {
+        const src = match[1] || match[2];
+        if (src && !BADGE_HOST_RE.test(src)) return src;
+      }
+      return null;
+    }
+
+    function resolveReadmeImageUrl(raw, repo) {
+      if (/^https?:\/\//i.test(raw)) return raw;
+      const branch = repo.default_branch || 'main';
+      const cleanPath = raw.replace(/^\.?\//, '');
+      return `https://raw.githubusercontent.com/${repo.full_name}/${branch}/${cleanPath}`;
+    }
+
+    function imageExists(url) {
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.onload = () => resolve(true);
+        img.onerror = () => resolve(false);
+        img.src = url;
+      });
+    }
+
+    function setCardThumb(repo, url) {
+      heroImageCache.set(repo.full_name, url);
+      const img = document.querySelector(`.card-thumb[data-repo="${CSS.escape(repo.full_name)}"]`);
+      if (img) img.src = url;
+    }
+
+    // Resolved thumbnails are remembered per repo and only re-probed after
+    // the repo is pushed to again: without this every visit fires up to 8
+    // requests per repo (hero.* probes + README casings), mostly 404s.
+    // An empty url means "nothing found, keep the OpenGraph fallback".
+    const THUMBS_CACHE_KEY = 'julianos:thumbs';
+    let thumbsCache = {};
+    try { thumbsCache = JSON.parse(localStorage.getItem(THUMBS_CACHE_KEY)) || {}; } catch (err) { thumbsCache = {}; }
+    function rememberThumb(repo, url) {
+      thumbsCache[repo.full_name] = { pushed: repo.pushed_at, url };
+    }
+
+    async function loadReadmeThumbnails(repos) {
+      const todo = [];
+      repos.forEach((repo) => {
+        const hit = thumbsCache[repo.full_name];
+        if (hit && hit.pushed === repo.pushed_at) {
+          if (hit.url) setCardThumb(repo, hit.url);
+        } else {
+          todo.push(repo);
+        }
+      });
+
+      // Probe a few repos at a time rather than all at once.
+      let next = 0;
+      const worker = async () => {
+        while (next < todo.length) {
+          const repo = todo[next++];
+          const url = await findReadmeThumb(repo);
+          rememberThumb(repo, url || '');
+          if (url) setCardThumb(repo, url);
+        }
+      };
+      await Promise.allSettled(Array.from({ length: Math.min(6, todo.length) }, worker));
+
+      // Drop entries for repos that no longer exist, then save.
+      const live = new Set(repos.map((r) => r.full_name));
+      Object.keys(thumbsCache).forEach((k) => { if (!live.has(k)) delete thumbsCache[k]; });
+      try { localStorage.setItem(THUMBS_CACHE_KEY, JSON.stringify(thumbsCache)); } catch (err) { /* unavailable */ }
+    }
+
+    async function findReadmeThumb(repo) {
+        const branch = repo.default_branch || 'main';
+        // Prefer a dedicated hero.png/jpg at the repo root over whatever
+        // image happens to appear first in the README (usually a badge).
+        for (const ext of ['png', 'jpg', 'jpeg', 'webp']) {
+          const heroUrl = `https://raw.githubusercontent.com/${repo.full_name}/${branch}/hero.${ext}`;
+          if (await imageExists(heroUrl)) return heroUrl;
+        }
+        // Read the README straight off the raw CDN rather than the GitHub
+        // API — the API's /readme endpoint shares the same 60 req/hour
+        // unauthenticated rate limit as the repo listing call, so most of
+        // these fetches would silently 403 and fall back to the generic
+        // OpenGraph thumbnail once there are more than a handful of repos.
+        for (const name of ['README.md', 'readme.md', 'Readme.md', 'README.MD']) {
+          try {
+            const res = await fetch(`https://raw.githubusercontent.com/${repo.full_name}/${branch}/${name}`);
+            if (!res.ok) continue;
+            const text = await res.text();
+            const raw = extractReadmeImage(text);
+            return raw ? resolveReadmeImageUrl(raw, repo) : null;
+          } catch (err) {
+            // Try the next casing / keep the fallback thumbnail showing.
+          }
+        }
+        return null;
+    }
+
+    // Repo "homepage" values are free text: add a missing https:// (otherwise
+    // "foo.example.dev" becomes a broken relative link) and drop anything
+    // that isn't http(s). Applied to every repo in showRepos().
+    function normalizeSiteUrl(raw) {
+      const s = (raw || '').trim();
+      if (!s) return '';
+      const withScheme = /^[a-z][a-z0-9+.-]*:/i.test(s) ? s : `https://${s}`;
+      return /^https?:\/\//i.test(withScheme) ? withScheme : '';
+    }
+
+    function siteLinkEl(url) {
+      if (!url) return '';
+      return `
+        <a class="site-link" href="${escHtml(url)}" target="_blank" rel="noopener" title="Visit site" aria-label="Visit site">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+            <path d="M15 3h6v6"/>
+            <path d="M10 14 21 3"/>
+          </svg>
+        </a>`;
+    }
+
+    function renderCard(repo) {
+      const desc = repo.description
+        ? `<p class="card-desc">${escHtml(repo.description)}</p>`
+        : `<p class="card-desc-empty">No description</p>`;
+
+      const topics = (repo.topics ?? [])
+        .slice(0, 3)
+        .map(t => `<span class="tag">${escHtml(t)}</span>`)
+        .join('');
+
+      return `
+        <div class="card window">
+          <div class="title-bar">
+            <div class="title-bar-text"><span class="xp-icon">${langIcon(repo.language)}</span> <a href="${escHtml(repo.html_url)}" target="_blank" rel="noopener">${escHtml(repo.name)}</a></div>
+            <div class="title-bar-controls">
+              <button aria-label="Minimize"></button>
+              <button aria-label="Maximize"></button>
+              <button aria-label="Close"></button>
+            </div>
+          </div>
+          <div class="window-body">
+            <img class="card-thumb" data-repo="${escHtml(repo.full_name)}" src="${escHtml(cardThumbSrc(repo))}" alt="${escHtml(repo.name)} preview" loading="lazy" onerror="this.onerror=null;this.src='${AVATAR_URL}';">
+            ${desc}
+            <div class="card-footer">
+              ${langDot(repo.language)}
+              ${topics}
+              <div class="card-footer-right">
+                ${starsEl(repo.stargazers_count)}
+                ${forksEl(repo.forks_count)}
+                ${issuesEl(repo.open_issues_count)}
+                ${siteLinkEl(repo.homepage)}
+              </div>
+            </div>
+          </div>
+        </div>`;
+    }
+
+    function escHtml(str) {
+      return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+
+    let allRepos = [];
+
+    // Group projects by the persona/use-case they're built for, rather than
+    // a flat list — matched against name, description, topics, and language.
+    const CATEGORIES = [
+      {
+        id: 'bots', icon: '&#129302;', label: 'Bots & Automations', persona: 'for anyone who wants a task off their plate',
+        match: (r, text) => /\bbot\b|telegram|discord|automation|scraper|cron|schedule/.test(text),
+      },
+      {
+        id: 'games', icon: '&#127918;', label: 'Games & Fun', persona: 'for players and the easily amused',
+        match: (r, text) => /\bgame\b|simulator|puzzle|arcade/.test(text),
+      },
+      {
+        id: 'web', icon: '&#127760;', label: 'Web Apps & Sites', persona: 'for people who just want it to work in a browser',
+        match: (r, text) => /\bweb\b|website|webapp|portfolio|landing|react|vue|next\.?js|frontend/.test(text)
+          || ['HTML', 'CSS'].includes(r.language),
+      },
+      {
+        id: 'tools', icon: '&#128295;', label: 'Dev Tools & Scripts', persona: 'for fellow developers and tinkerers',
+        match: (r, text) => /\btool\b|cli|script|utility|library|sdk|api/.test(text)
+          || ['Python', 'Shell', 'Go', 'Rust', 'C', 'C++'].includes(r.language),
+      },
+      {
+        id: 'other', icon: '&#128230;', label: 'Other Projects', persona: 'everything else',
+        match: () => true,
+      },
+    ];
+
+    // Display order for tabs (independent of the match-priority order above).
+    const TAB_ORDER = ['web', 'bots', 'tools', 'games', 'other'];
+
+    function categorize(repo) {
+      const text = `${repo.name} ${repo.description ?? ''} ${(repo.topics ?? []).join(' ')}`.toLowerCase();
+      return CATEGORIES.find((c) => c.match(repo, text)) ?? CATEGORIES[CATEGORIES.length - 1];
+    }
+
+    function populateLangFilter(repos) {
+      const langs = [...new Set(repos.map(r => r.language).filter(Boolean))].sort();
+      const sel = document.getElementById('lang-select');
+      langs.forEach(l => {
+        const opt = document.createElement('option');
+        opt.value = l;
+        opt.textContent = l;
+        sel.appendChild(opt);
+      });
+    }
+
+    let activeCategory = null;
+
+    function applyFiltersAndRender() {
+      const grid   = document.getElementById('repo-grid');
+      const count  = document.getElementById('repo-count');
+      const tabsEl = document.getElementById('category-tabs');
+      const sortBy = document.getElementById('sort-select').value;
+      const lang   = document.getElementById('lang-select').value;
+      const query  = document.getElementById('repo-search').value.trim().toLowerCase();
+
+      let list = lang ? allRepos.filter(r => r.language === lang) : allRepos.slice();
+      if (query) {
+        list = list.filter((r) =>
+          r.name.toLowerCase().includes(query) ||
+          (r.description ?? '').toLowerCase().includes(query) ||
+          (r.topics ?? []).some((t) => t.toLowerCase().includes(query))
+        );
+      }
+
+      if (sortBy === 'stars') list.sort((a, b) => b.stargazers_count - a.stargazers_count);
+      else if (sortBy === 'name') list.sort((a, b) => a.name.localeCompare(b.name));
+      else list.sort((a, b) => new Date(b.pushed_at) - new Date(a.pushed_at));
+
+      count.textContent = `${list.length} repo${list.length !== 1 ? 's' : ''}`;
+
+      if (!list.length) {
+        tabsEl.innerHTML = '';
+        grid.innerHTML = '<div class="state-msg">No repos match this filter.</div>';
+        return;
+      }
+
+      const buckets = new Map(CATEGORIES.map((c) => [c.id, []]));
+      list.forEach((repo) => buckets.get(categorize(repo).id).push(repo));
+      const activeCats = TAB_ORDER
+        .map((id) => CATEGORIES.find((c) => c.id === id))
+        .filter((c) => buckets.get(c.id).length);
+
+      if (!activeCategory || !buckets.get(activeCategory).length) {
+        activeCategory = activeCats[0].id;
+      }
+
+      tabsEl.innerHTML = activeCats.map((cat, i) => `
+        <button class="category-tab" role="tab" data-cat="${cat.id}"
+          aria-selected="${cat.id === activeCategory}"
+          aria-controls="repo-panel" id="tab-${i}">
+          <span class="category-tab-icon">${cat.icon}</span>
+          <span>${cat.label}</span>
+          <span class="category-tab-count">${buckets.get(cat.id).length}</span>
+        </button>`).join('');
+
+      const activeCat = activeCats.find((c) => c.id === activeCategory);
+      const repos = buckets.get(activeCategory);
+      grid.innerHTML = `
+        <p class="category-persona">${activeCat.persona}</p>
+        ${repos.map(renderCard).join('')}
+      `;
+    }
+
+    document.getElementById('category-tabs').addEventListener('click', (e) => {
+      const btn = e.target.closest('.category-tab');
+      if (!btn) return;
+      activeCategory = btn.dataset.cat;
+      playSound('click');
+      applyFiltersAndRender();
+    });
+
+    const REPOS_CACHE_KEY = 'repoCache:' + GITHUB_USER;
+
+    function readReposCache() {
+      try {
+        const cached = JSON.parse(localStorage.getItem(REPOS_CACHE_KEY));
+        return (cached && Array.isArray(cached.repos)) ? cached : null;
+      } catch (err) {
+        return null;
+      }
+    }
+
+    function writeReposCache(repos) {
+      try {
+        localStorage.setItem(REPOS_CACHE_KEY, JSON.stringify({ repos, savedAt: Date.now() }));
+      } catch (err) {
+        // Storage full/unavailable — caching is a nice-to-have, not required.
+      }
+    }
+
+    const SEEN_REPOS_KEY = 'julianos:seen-repos';
+    function notifyNewRepos(repos) {
+      let seen;
+      try { seen = JSON.parse(localStorage.getItem(SEEN_REPOS_KEY)); } catch (err) { seen = null; }
+      const names = repos.map((r) => r.name);
+      if (Array.isArray(seen)) {
+        const seenSet = new Set(seen);
+        const added = names.filter((n) => !seenSet.has(n));
+        if (added.length && added.length < names.length) {
+          const first = added[0];
+          const rest = added.length - 1;
+          JulianNotify.notify(
+            'New Project',
+            `<b>${escHtml(first)}</b>${rest ? ` and ${rest} more` : ''} ${added.length > 1 ? 'have' : 'has'} been added to My Projects.`,
+            '&#128193;'
+          );
+        }
+      }
+      try { localStorage.setItem(SEEN_REPOS_KEY, JSON.stringify(names)); } catch (err) { /* unavailable */ }
+    }
+
+    function showRepos(repos, staleNotice) {
+      // Normalised once here so the cards and Explorer's website.url agree.
+      repos.forEach((r) => { r.homepage = normalizeSiteUrl(r.homepage); });
+      allRepos = repos;
+      populateLangFilter(repos);
+      applyFiltersAndRender();
+      loadReadmeThumbnails(repos);
+      JulianFS.setProjectRepos(repos);
+      JulianExplorer.refresh();
+      notifyNewRepos(repos);
+      if (staleNotice) {
+        document.getElementById('repo-grid').insertAdjacentHTML('beforebegin', staleNotice);
+      }
+    }
+
+    async function loadRepos() {
+      const grid = document.getElementById('repo-grid');
+
+      try {
+        // The API returns at most 100 repos per page, so keep paging until a
+        // short page comes back (capped, to stay well inside the 60 req/hr
+        // unauthenticated limit).
+        const all = [];
+        for (let page = 1; page <= 5; page++) {
+          const res = await fetch(
+            `https://api.github.com/users/${GITHUB_USER}/repos?type=owner&per_page=100&sort=updated&page=${page}`,
+            { headers: { Accept: 'application/vnd.github+json' } }
+          );
+          if (!res.ok) throw new Error(`GitHub API ${res.status}`);
+          const batch = await res.json();
+          all.push(...batch);
+          if (batch.length < 100) break;
+        }
+
+        const repos = all.filter(r => !r.fork && !r.archived);
+
+        if (repos.length === 0) {
+          grid.innerHTML = '<div class="state-msg">No public repos found.</div>';
+          return;
+        }
+
+        writeReposCache(repos);
+        showRepos(repos, null);
+
+      } catch (err) {
+        const cached = readReposCache();
+        if (cached) {
+          const ageMins = Math.max(1, Math.round((Date.now() - cached.savedAt) / 60000));
+          const ageText = ageMins < 60 ? `${ageMins} min ago` : `${Math.round(ageMins / 60)} hr ago`;
+          showRepos(cached.repos, `
+            <div class="state-msg state-msg-stale">
+              Live data unavailable (${escHtml(err.message)}) — showing cached results from ${ageText}.
+            </div>`);
+          return;
+        }
+        grid.innerHTML = `
+          <div class="state-msg">
+            Could not load repos — ${escHtml(err.message)}.<br>
+            <a href="https://github.com/${GITHUB_USER}?tab=repositories" target="_blank" rel="noopener">
+              View on GitHub &rarr;
+            </a>
+          </div>`;
+      }
+    }
+
+    loadRepos();
+
+    async function loadProfile() {
+      try {
+        const res = await fetch(
+          `https://api.github.com/users/${GITHUB_USER}`,
+          { headers: { Accept: 'application/vnd.github+json' } }
+        );
+        if (!res.ok) throw new Error(`GitHub API ${res.status}`);
+        const data = await res.json();
+
+        if (data.bio) document.getElementById('hero-bio').textContent = data.bio;
+
+        const subtitleParts = [];
+        if (data.company) subtitleParts.push(data.company.replace(/^@/, ''));
+        if (data.location) subtitleParts.push(data.location);
+        if (subtitleParts.length) {
+          document.getElementById('hero-subtitle').textContent = '// ' + subtitleParts.join(' · ');
+        }
+
+        const linksEl = document.getElementById('hero-links');
+        if (data.twitter_username) {
+          linksEl.insertAdjacentHTML('beforeend', `
+            <a class="btn" href="https://twitter.com/${escHtml(data.twitter_username)}" target="_blank" rel="noopener">&#128038; Twitter</a>`);
+        }
+      } catch (err) {
+        // Keep the static fallback bio/links already in the markup.
+      }
+    }
+
+    loadProfile();
+
+    document.getElementById('sort-select').addEventListener('change', applyFiltersAndRender);
+    document.getElementById('lang-select').addEventListener('change', applyFiltersAndRender);
+    document.getElementById('repo-search').addEventListener('input', applyFiltersAndRender);
+
+    function updateClock() {
+      const clock = document.getElementById('clock');
+      const now = new Date();
+      let h = now.getHours();
+      const ampm = h >= 12 ? 'PM' : 'AM';
+      h = h % 12 || 12;
+      const m = String(now.getMinutes()).padStart(2, '0');
+      clock.innerHTML = `${h}<span class="tray-colon">:</span>${m} ${ampm}`;
+    }
+    updateClock();
+    setInterval(updateClock, 1000 * 30);
+
+    /* ══════════════ SOUND SYSTEM ══════════════ */
+    let audioCtx = null;
+    const SOUND_KEY = 'julianos:sound-on';
+    let soundOn = (() => {
+      try { return localStorage.getItem(SOUND_KEY) === '1'; } catch (err) { return false; }
+    })();
+
+    function getCtx() {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      return audioCtx;
+    }
+
+    function beep(freq, duration, type, delay, gainVal) {
+      const ctx = getCtx();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type;
+      osc.frequency.value = freq;
+      osc.connect(gain).connect(ctx.destination);
+      const t0 = ctx.currentTime + delay;
+      gain.gain.setValueAtTime(gainVal, t0);
+      gain.gain.exponentialRampToValueAtTime(.001, t0 + duration);
+      osc.start(t0);
+      osc.stop(t0 + duration + .02);
+    }
+
+    function playSound(kind) {
+      if (!soundOn) return;
+      if (kind === 'click') beep(740, .06, 'square', 0, .04);
+      else if (kind === 'notify') { beep(880, .09, 'sine', 0, .05); beep(1175, .12, 'sine', .09, .05); }
+      else if (kind === 'startup') { beep(523, .15, 'sine', 0, .05); beep(659, .15, 'sine', .15, .05); beep(784, .25, 'sine', .3, .05); }
+      else if (kind === 'shutdown') { beep(784, .15, 'sine', 0, .05); beep(659, .15, 'sine', .15, .05); beep(523, .3, 'sine', .3, .05); }
+    }
+
+    const soundToggle = document.getElementById('sound-toggle');
+    function applySoundOn(on, opts) {
+      soundOn = on;
+      try { localStorage.setItem(SOUND_KEY, soundOn ? '1' : '0'); } catch (err) { /* unavailable */ }
+      soundToggle.textContent = soundOn ? '\u{1F50A}' : '\u{1F508}';
+      soundToggle.title = soundOn ? 'Sound is on' : 'Sound is off';
+      if (soundOn && !opts?.silent) {
+        const ctx = getCtx();
+        if (ctx.state === 'suspended') ctx.resume();
+        playSound('startup');
+      }
+    }
+    applySoundOn(soundOn, { silent: true });
+    soundToggle.addEventListener('click', () => applySoundOn(!soundOn));
+    // Exposed so Control Panel's "Enable sound effects" checkbox can drive
+    // the same state instead of duplicating it.
+    window.getSoundOn = () => soundOn;
+    window.setSoundOn = (on) => applySoundOn(on);
+
+    /* ══════════════ MESSAGE BOX ══════════════ */
+    function showMessageBox(title, icon, bodyHtml) {
+      const overlay = document.createElement('div');
+      overlay.className = 'msgbox-overlay';
+      overlay.innerHTML = `
+        <div class="card window msgbox" role="dialog" aria-modal="true" aria-label="${escHtml(title)}">
+          <div class="title-bar">
+            <div class="title-bar-text"><span class="xp-icon">${icon}</span> ${escHtml(title)}</div>
+            <div class="title-bar-controls">
+              <button aria-label="Close" data-msgbox-close></button>
+            </div>
+          </div>
+          <div class="window-body">
+            <p>${bodyHtml}</p>
+            <div style="text-align:right">
+              <button class="btn btn-primary" data-msgbox-close>OK</button>
+            </div>
+          </div>
+        </div>`;
+      document.body.appendChild(overlay);
+      overlay.addEventListener('click', (e) => {
+        if (e.target === overlay || e.target.closest('[data-msgbox-close]')) overlay.remove();
+      });
+      overlay.querySelector('.btn-primary')?.focus();
+      playSound('notify');
+    }
+
+    /* ══════════════ WINDOW MANAGER ══════════════
+       Drag/resize/minimize/maximize/close/focus/taskbar/keyboard
+       shortcuts live in os.js (window.JulianOS) and are shared by
+       every window on the site, including game windows. */
+
+    /* ══════════════ APPLICATION REGISTRY ══════════════
+       Every launch point (desktop icons, Start Menu, taskbar) goes
+       through JulianOS.launch(id) instead of calling app-specific
+       functions directly — adding a future app only means adding an
+       entry here. */
+    function showRecycleBin() {
+      showMessageBox(
+        'Recycle Bin',
+        '&#128465;&#65039;',
+        'The Recycle Bin is empty.<br><span style="font-size:.75rem;color:#777">(Nothing gets deleted around here — just closed windows.)</span>'
+      );
+    }
+
+    JulianOS.registerApp({ id: 'aboutme',     name: 'About Me',     icon: '&#128421;&#65039;', launch: () => openWindow('window-hero') });
+    JulianOS.registerApp({ id: 'projects',    name: 'My Projects',  icon: '&#128193;',         launch: () => openWindow('window-projects') });
+    JulianOS.registerApp({ id: 'mycomputer',  name: 'My Computer',  icon: '&#128421;&#65039;', launch: () => JulianExplorer.open([]) });
+    JulianOS.registerApp({ id: 'documents',   name: 'My Documents', icon: '&#128194;',         launch: () => JulianExplorer.open(['Documents']) });
+    JulianOS.registerApp({ id: 'github',      name: 'GitHub',       icon: '&#128025;',         launch: () => window.open('https://github.com/TheBooleanJulian', '_blank', 'noopener') });
+    JulianOS.registerApp({ id: 'games',       name: 'Games',        icon: '&#127918;',         launch: () => openGameCenter() });
+    JulianOS.registerApp({ id: 'notepad',     name: 'Notepad',      icon: '&#128221;',         launch: () => launchNotepad() });
+    JulianOS.registerApp({ id: 'paint',       name: 'Paint',        icon: '&#127912;',         launch: () => launchPaint() });
+    JulianOS.registerApp({ id: 'mediaplayer', name: 'Media Player', icon: '&#127925;',         launch: () => launchMediaPlayer() });
+    JulianOS.registerApp({ id: 'recyclebin',  name: 'Recycle Bin',  icon: '&#128465;&#65039;', launch: () => showRecycleBin() });
+
+    /* ══════════════ START MENU ══════════════ */
+    const startBtn  = document.getElementById('start-btn');
+    const startMenu = document.getElementById('start-menu');
+
+    startBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const open = startMenu.classList.toggle('open');
+      startBtn.setAttribute('aria-expanded', String(open));
+      playSound('click');
+    });
+
+    document.addEventListener('click', (e) => {
+      if (startMenu.classList.contains('open') && !startMenu.contains(e.target) && e.target !== startBtn) {
+        startMenu.classList.remove('open');
+        startBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    const START_MENU_APPS = {
+      'open-hero': 'aboutme',
+      'open-projects': 'projects',
+      'open-mycomputer': 'mycomputer',
+      'open-documents': 'documents',
+      'open-iexplorer': 'iexplorer',
+      'open-games': 'games',
+      'open-notepad': 'notepad',
+      'open-paint': 'paint',
+      'open-mediaplayer': 'mediaplayer',
+      'open-controlpanel': 'controlpanel',
+      'open-cmd': 'cmd',
+      'recyclebin': 'recyclebin',
+      'open-run': 'run',
+    };
+
+    startMenu.addEventListener('click', (e) => {
+      const item = e.target.closest('[data-action]');
+      if (!item) return;
+      const action = item.dataset.action;
+      if (START_MENU_APPS[action]) JulianOS.launch(START_MENU_APPS[action]);
+      else if (action === 'log-off') doLogOff();
+      else if (action === 'shutdown') doShutdown();
+      else if (action === 'restart') doRestart();
+      startMenu.classList.remove('open');
+      startBtn.setAttribute('aria-expanded', 'false');
+    });
+
+    /* ══════════════ DESKTOP ICONS ══════════════ */
+    function attachActivate(el, fn) {
+      let last = 0;
+      el.addEventListener('click', () => {
+        const now = Date.now();
+        if (now - last < 450) { last = 0; fn(); }
+        else { last = now; }
+      });
+    }
+
+    attachActivate(document.getElementById('icon-mycomputer'), () => JulianOS.launch('mycomputer'));
+    attachActivate(document.getElementById('icon-projects'), () => JulianOS.launch('projects'));
+    attachActivate(document.getElementById('icon-github'), () => JulianOS.launch('github'));
+    attachActivate(document.getElementById('icon-iexplorer'), () => JulianOS.launch('iexplorer'));
+    attachActivate(document.getElementById('icon-games'), () => JulianOS.launch('games'));
+    attachActivate(document.getElementById('icon-notepad'), () => JulianOS.launch('notepad'));
+    attachActivate(document.getElementById('icon-paint'), () => JulianOS.launch('paint'));
+    attachActivate(document.getElementById('icon-mediaplayer'), () => JulianOS.launch('mediaplayer'));
+    attachActivate(document.getElementById('icon-recyclebin'), () => JulianOS.launch('recyclebin'));
+
+    document.getElementById('taskbar-items').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-launch]');
+      if (btn) JulianOS.launch(btn.dataset.launch);
+    });
+
+    document.getElementById('show-desktop-btn').addEventListener('click', () => {
+      JulianOS.showDesktop();
+      playSound('click');
+    });
+
+    document.getElementById('achievements-btn').addEventListener('click', () => JulianOS.launch('achievements'));
+
+    // The two content windows are draggable via the shared WM. Corner-handle
+    // resize is intentionally not wired up here: both are normal in-flow
+    // page content (their height is "all the content"), not a bounded
+    // scrollable pane, so a resize handle would have nothing meaningful to
+    // resize. Real resizing lands with the Explorer milestone, once My
+    // Projects becomes a bounded, internally-scrolling window body.
+    // They start open in the DOM (not launched via the registry), so give
+    // them a taskbar chip up front instead of waiting for a minimize/close.
+    JulianOS.makeDraggable(document.getElementById('window-hero'));
+    JulianOS.makeDraggable(document.getElementById('window-projects'));
+    // On a phone-width viewport the mobile shell (a big tap-target menu,
+    // not a shrunk-down desktop) is the landing screen — About Me/Projects
+    // start closed and open full-screen on demand, same as every other app.
+    if (window.innerWidth <= 600) {
+      JulianOS.closeWindow(document.getElementById('window-hero'));
+      JulianOS.closeWindow(document.getElementById('window-projects'));
+    } else {
+      JulianOS.trackWindow(document.getElementById('window-hero'));
+      JulianOS.trackWindow(document.getElementById('window-projects'));
+    }
+
+    document.getElementById('mobile-shell')?.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-launch]');
+      if (btn) JulianOS.launch(btn.dataset.launch);
+    });
+
+    /* ══════════════ BOOT / LOGIN / SHUTDOWN / RESTART ══════════════ */
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const bootScreen    = document.getElementById('boot-screen');
+    const bootCaption   = document.getElementById('boot-caption');
+    const shutdownHint  = document.getElementById('shutdown-hint');
+    const shutdownCap   = document.getElementById('shutdown-caption');
+    const loginUser     = document.getElementById('login-user');
+
+    // Initial POST / boot phase, then reveal the login (Welcome) screen.
+    function resetBootClasses() {
+      bootScreen.classList.remove('hidden', 'phase-boot', 'phase-login', 'shutdown', 'safe');
+    }
+    function showPhase(name) {
+      bootScreen.className = 'boot-screen phase-' + name;
+    }
+
+    // Skip the boot + login screens when the visitor already logged in
+    // during this tab session (a reload), or when the link asks for it
+    // (?skip or #skip), e.g. for links shared from a CV or profile.
+    const SESSION_KEY = 'julianos:logged-in';
+    function hasSession() {
+      try { return sessionStorage.getItem(SESSION_KEY) === '1'; } catch (err) { return false; }
+    }
+    function setSession(on) {
+      try {
+        if (on) sessionStorage.setItem(SESSION_KEY, '1');
+        else sessionStorage.removeItem(SESSION_KEY);
+      } catch (err) { /* unavailable */ }
+    }
+    const skipRequested = /(^|[?&])skip(=|&|$)/.test(location.search.slice(1)) || location.hash === '#skip';
+
+    function showLogin() {
+      showPhase('login');
+      loginUser.focus({ preventScroll: true });
+    }
+
+    function doLogin(quiet) {
+      if (quiet !== true) playSound('startup');
+      bootScreen.classList.add('hidden');
+      setSession(true);
+      JulianPersist.restoreOnce();
+      JulianAchievements.unlock('welcome');
+    }
+
+    if (skipRequested || hasSession()) {
+      // Hide now; restore saved windows once games.js (below) has loaded,
+      // since several reopen handlers live there.
+      bootScreen.classList.add('hidden');
+      document.addEventListener('DOMContentLoaded', () => doLogin(true));
+    } else {
+      // Start the boot phase straight away rather than waiting for every
+      // image on the page to finish loading.
+      setTimeout(showLogin, reducedMotion ? 0 : 1400);
+    }
+
+    function doShutdown() {
+      playSound('shutdown');
+      setSession(false);
+      resetBootClasses();
+      bootScreen.classList.add('shutdown');
+      shutdownHint.textContent = 'Aperture XD is shutting down…';
+      shutdownCap.textContent = 'Please wait while your session is ending.';
+      setTimeout(() => {
+        bootScreen.classList.remove('shutdown');
+        bootScreen.classList.add('safe');
+        shutdownHint.textContent = 'It is now safe to turn off\n your computer.';
+        shutdownCap.textContent = 'You may close this tab.';
+      }, reducedMotion ? 0 : 1400);
+    }
+
+    function doRestart() {
+      playSound('shutdown');
+      resetBootClasses();
+      bootScreen.classList.add('shutdown');
+      setSession(false);
+      shutdownHint.textContent = 'Aperture XD is restarting…';
+      shutdownCap.textContent = 'Please wait while your computer restarts.';
+      setTimeout(() => location.reload(), reducedMotion ? 0 : 1500);
+    }
+
+    function resetWindowStates() {
+      document.querySelectorAll('.card.wm-closed').forEach((card) => restoreWindow(card));
+      document.querySelectorAll('.card.wm-maximized').forEach((card) => {
+        card.classList.remove('wm-maximized');
+        card.style.cssText = card.dataset.prevStyle || '';
+        delete card.dataset.prevStyle;
+      });
+    }
+
+    function doLogOff() {
+      playSound('shutdown');
+      setSession(false);
+      resetBootClasses();
+      resetWindowStates();
+      window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' });
+      setTimeout(showLogin, reducedMotion ? 0 : 900);
+    }
+
+    loginUser.addEventListener('click', () => doLogin());
+    document.querySelector('.login-footer [data-action="shutdown"]').addEventListener('click', doShutdown);
+  </script>
+
+  <script src="games.js"></script>
+
+</body>
+</html>
