@@ -23,7 +23,7 @@ The homepage is a Windows Vista / Aero-inspired glass design. The previous Windo
 
 **Homepage (v3)**
 
-- Project Suite: every public repo as an Adobe-style two-letter app tile, auto-sorted into five colour-coded categories, with a dot on tiles that have a live site
+- Project Suite: every public repo as an Adobe-style two-letter app tile, auto-sorted into five colour-coded categories (a `tbj-media` / `tbj-education` / `tbj-community` / `tbj-creative` / `tbj-tools` topic on a repo overrides the guess), with a dot on tiles that have a live site
 - Recent Activity (latest pushes), Featured carousel (repos with a live site), About Me from the GitHub profile, Quick Links
 - Search (press `/`), dark and light mode (follows the OS first), responsive down to phones
 - Repo data cached in `localStorage` for 10 minutes, with a stale-data notice if GitHub is unreachable
@@ -80,6 +80,7 @@ thebooleanjulian.github.io/
 
 Versioned loosely as semver: **major** = a redesign or breaking change to how the site presents itself, **minor** = a new user-facing feature, **patch** = a fix to existing behavior.
 
+- **v3.1.0** — *2026-12-11* — A `tbj-<category>` GitHub topic on a repo overrides the keyword guess for its Project Suite category
 - **v3.0.0** — *2026-12-01* — Redesign the homepage in a Windows Vista / Aero-inspired glass style: live Project Suite app tiles in five categories, Recent Activity, Featured carousel, search and light mode. Archive the XP desktop, unchanged, at `/aperturexd/`
 - **v2.1.0** — *2026-11-26* — Skip boot/login on reload or with `?skip`; page through all repos (no 100 cap); remember README thumbnails per repo (about 450 requests per repeat visit down to about 13); fix homepage links missing `https://`; smaller avatar and favicon; meta description, Open Graph tags, sitemap and no-JS fallback; drop XP.css font rules whose files 404ed
 - **v2.0.0** — *2026-09-01* — JulianOS: shared window manager, virtual filesystem + Explorer, Run dialog and context menus, Internet Explorer, session persistence, mobile shell, Command Prompt, Task Manager, Control Panel, notifications, achievements, easter eggs and an accessibility pass; XP branding renamed to Migusoft Aperture XD
