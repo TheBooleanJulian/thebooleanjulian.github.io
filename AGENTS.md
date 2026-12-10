@@ -19,8 +19,9 @@ Approved by Julian on 2026-12-01 for this repository only:
 - Fonts stay Julian Unified UI: Chakra Petch, IBM Plex Sans, JetBrains Mono. Dark default, light mode via `data-theme`.
 - No known characters or real-person imagery in the artwork; the hero uses an abstract orb.
 
-Project tiles come only from the live GitHub API (public, non-fork, non-archived repos), auto-categorised by keywords
-in `CATEGORIES`. Change a repo's category by editing its name, description or topics, or the keyword lists.
+Project tiles come only from the live GitHub API (public, non-fork, non-archived repos), categorised by a `tbj-<id>`
+GitHub topic if the repo has one (`tbj-media`, `tbj-education`, `tbj-community`, `tbj-creative`, `tbj-tools`), otherwise
+by keywords in `CATEGORIES`. To move a misfiled repo, add the topic on GitHub; no code change needed.
 
 ## Design: /aperturexd/ (XP look is intentional)
 

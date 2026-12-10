@@ -610,6 +610,9 @@
     const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
     function categorize(repo) {
+      // An explicit "tbj-<id>" topic (e.g. tbj-tools) wins over keyword matching.
+      const pinned = CATEGORIES.find((c) => (repo.topics || []).includes('tbj-' + c.id));
+      if (pinned) return pinned;
       const text = ' ' + [repo.name, repo.description, ...(repo.topics || [])].join(' ').toLowerCase().replace(/[-_]/g, ' ') + ' ';
       return CATEGORIES.find((c) => c.words.some((w) => text.includes(w))) || CATEGORIES[CATEGORIES.length - 1];
     }
