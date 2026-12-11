@@ -1,0 +1,305 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"></head><body>
+<title>TBJ Hero Loop</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: full-bleed 16:9 hero. Synthwave floor and binary rain sit behind a slowly swaying logo; 9s seamless loop.
+   All artwork coordinates are measured from the original 640x640 logo, so shapes sit exactly where the source has them. */
+:root {
+  color-scheme: dark;
+  --bg: #01030a;
+  --cyan: #04f2fb;
+  --magenta: #f409b8;
+  --red: #ef313e;
+  --grid: rgba(244, 9, 184, .30);
+  --off: -2.6s; /* opens mid-hold so the first frame is a finished logo */
+}
+html, body { margin: 0; background: var(--bg); }
+body { color: var(--cyan); }
+
+.hero {
+  position: relative; isolation: isolate; overflow: hidden;
+  box-sizing: border-box; width: 100%;
+  aspect-ratio: 16 / 9; min-height: 300px;
+  display: grid; place-items: center;
+  padding-block: 24px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  background: radial-gradient(70% 60% at 50% 48%, #06122a 0%, var(--bg) 72%);
+}
+@media (max-width: 600px) { .hero { aspect-ratio: 4 / 3; } }
+
+/* floor */
+.floor { position: absolute; left: 0; right: 0; bottom: 0; height: 58%; overflow: hidden; z-index: 0;
+  -webkit-mask-image: linear-gradient(to top, #000 0%, transparent 88%);
+          mask-image: linear-gradient(to top, #000 0%, transparent 88%); }
+.floor::before { content: ""; position: absolute; left: -80%; right: -80%; bottom: -12%; height: 240%;
+  background-image: linear-gradient(var(--grid) 1.5px, transparent 1.5px), linear-gradient(90deg, var(--grid) 1.5px, transparent 1.5px);
+  background-size: 64px 64px;
+  transform-origin: 50% 100%; transform: perspective(500px) rotateX(50deg);
+  animation: floor 3s linear infinite; }
+@keyframes floor { to { background-position: 0 64px; } }
+
+/* binary rain */
+.bits { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.bit { position: absolute; top: 105%; opacity: 0; font: 500 12px ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace; color: var(--cyan);
+  animation: rise var(--rd, 9s) linear infinite; animation-delay: var(--bd, 0s); }
+@keyframes rise { 0% { top: 105%; opacity: 0; } 12% { opacity: .3; } 88% { opacity: .3; } 100% { top: -6%; opacity: 0; } }
+
+/* logo */
+.stage { position: relative; z-index: 2; width: min(100%, 860px); perspective: 1100px; }
+.logo { display: block; width: 100%; height: auto; overflow: visible; animation: sway 9s ease-in-out infinite; }
+@keyframes sway { 0%, 100% { transform: rotateY(-5deg) rotateX(2deg); } 50% { transform: rotateY(5deg) rotateX(-1deg); } }
+
+.p { fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1 1; stroke-dashoffset: 1; opacity: 0;
+  animation: draw 9s both infinite; animation-delay: calc(var(--d, 0s) + var(--off)); }
+.p.bt { stroke-linecap: butt; }
+.cy { stroke: var(--cyan); } .mg { stroke: var(--magenta); } .rd { stroke: var(--red); }
+@keyframes draw {
+  0% { stroke-dashoffset: 1; opacity: 0; animation-timing-function: cubic-bezier(.25, .8, .25, 1); }
+  1% { opacity: 1; }
+  14% { stroke-dashoffset: 0; }
+  78% { stroke-dashoffset: 0; opacity: 1; animation-timing-function: cubic-bezier(.55, 0, .75, .35); }
+  87% { stroke-dashoffset: -1; opacity: 1; }
+  88%, 100% { stroke-dashoffset: -1; opacity: 0; }
+}
+
+.glow { animation: breath 3s ease-in-out infinite; }
+@keyframes breath { 0%, 100% { opacity: .5; } 50% { opacity: .95; } }
+
+.pulses { opacity: 0; animation: gate 9s both infinite; animation-delay: var(--off); }
+@keyframes gate { 0%, 19% { opacity: 0; } 24% { opacity: 1; } 74% { opacity: 1; } 80%, 100% { opacity: 0; } }
+.pl { fill: none; stroke-linecap: round; stroke-dasharray: .07 .93; stroke-dashoffset: 0;
+  animation: run var(--dur, 3s) linear infinite; animation-delay: var(--pd, 0s); }
+.pl.pc { stroke: #e6feff; } .pl.pm { stroke: #ffd3f1; }
+@keyframes run { to { stroke-dashoffset: -1; } }
+
+.flick { animation: flick 3s steps(1, end) infinite; }
+@keyframes flick { 0%, 40%, 46%, 100% { opacity: 1; } 42% { opacity: .3; } 44% { opacity: .8; } }
+
+.ghost { opacity: 0; mix-blend-mode: screen; fill: none; stroke-width: 5.6; stroke-linejoin: round;
+  animation-duration: 9s; animation-iteration-count: infinite; animation-delay: var(--off); animation-fill-mode: both; }
+.ga { stroke: var(--magenta); animation-name: ghostA; }
+.gb { stroke: var(--red); animation-name: ghostB; }
+@keyframes ghostA {
+  0%, 50% { opacity: 0; transform: translate(0, 0); }
+  50.5% { opacity: .9; transform: translate(-4px, 0); } 51.5% { opacity: .9; transform: translate(3px, 1px); } 52.5% { opacity: 0; }
+  56% { opacity: 0; } 56.4% { opacity: .8; transform: translate(2px, -1px); } 57.2%, 100% { opacity: 0; }
+}
+@keyframes ghostB {
+  0%, 50.5% { opacity: 0; transform: translate(0, 0); }
+  51% { opacity: .8; transform: translate(4px, 1px); } 52% { opacity: .8; transform: translate(-3px, 0); } 53% { opacity: 0; }
+  56.2% { opacity: 0; } 56.6% { opacity: .7; transform: translate(-2px, 1px); } 57.4%, 100% { opacity: 0; }
+}
+
+.sweep { opacity: 0; animation: sweep 9s both infinite; animation-delay: var(--off); }
+@keyframes sweep {
+  0%, 28% { transform: translateX(0); opacity: 0; } 30% { opacity: 1; }
+  62% { transform: translateX(700px); opacity: 1; } 64%, 100% { transform: translateX(700px); opacity: 0; }
+}
+
+.scan, .vig { position: absolute; inset: 0; pointer-events: none; }
+.scan { z-index: 3; background: repeating-linear-gradient(to bottom, rgba(255, 255, 255, .03) 0 1px, transparent 1px 3px); }
+.vig { z-index: 4; background: radial-gradient(120% 90% at 50% 50%, transparent 55%, rgba(0, 0, 0, .7) 100%); }
+
+@media (prefers-reduced-motion: reduce) {
+  .p { animation: none; stroke-dashoffset: 0; opacity: 1; }
+  .flick { animation: none; opacity: 1; }
+  .glow { animation: none; opacity: .8; }
+  .logo, .floor::before { animation: none; }
+  .pulses, .sweep, .ghost, .bits { display: none; }
+}
+</style>
+
+<main class="hero" aria-label="The Boolean Julian logo animation">
+  <div class="floor"></div>
+  <div class="bits" id="bits"></div>
+  <div class="stage">
+    <svg class="logo" id="svg" viewBox="24 118 592 394" role="img" aria-label="TBJ, The Boolean Julian, neon logo">
+      <defs>
+        <filter id="blur" x="-20%" y="-20%" width="140%" height="140%">
+          <feGaussianBlur in="SourceGraphic" stdDeviation="4" result="a"/>
+          <feGaussianBlur in="SourceGraphic" stdDeviation="14" result="b"/>
+          <feMerge><feMergeNode in="b"/><feMergeNode in="a"/></feMerge>
+        </filter>
+        <linearGradient id="sg" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+          <stop offset=".5" stop-color="#fff" stop-opacity=".95"/>
+          <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+        </linearGradient>
+        <mask id="lm" maskUnits="userSpaceOnUse" x="0" y="0" width="640" height="640"><g id="maskArt"></g></mask>
+      </defs>
+      <g id="glow" class="glow" filter="url(#blur)"></g>
+      <g id="crisp"></g>
+      <g mask="url(#lm)"><rect class="sweep" x="-90" y="100" width="80" height="440" fill="url(#sg)"/></g>
+    </svg>
+  </div>
+  <div class="scan"></div>
+  <div class="vig"></div>
+</main>
+
+<script>
+(function () {
+  var NS = 'http://www.w3.org/2000/svg';
+  function el(name, attrs) {
+    var e = document.createElementNS(NS, name);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    return e;
+  }
+  function circ(x, y, r) {
+    return 'M' + (x - r) + ',' + y + ' a' + r + ',' + r + ' 0 1,0 ' + (2 * r) + ',0 a' + r + ',' + r + ' 0 1,0 ' + (-2 * r) + ',0';
+  }
+
+  // Stroke centrelines measured from the 640x640 source. [colour, stroke width, draw delay (s), path]
+  var SHAPES = [
+    // T: two cyan L-shapes around a magenta T
+    ['cy', 14.5, 0.05, 'M76.5,174.5 H223.5'],
+    ['mg', 6, 0.22, 'M72,194 H228'],
+    ['cy', 14, 0.12, 'M76,214 H129 A6,6 0 0 1 135,220 V375'],
+    ['cy', 14, 0.12, 'M224,214 H177.5 A6,6 0 0 0 171.5,220 V375'],
+    ['mg', 6, 0.30, 'M153,194 V379'],
+    // B: two overlapping bowls, three concentric strokes
+    ['cy', 14.5, 0.32, 'M250.5,174.5 H353.6 A64.2,59.5 0 0 1 400.5,274.6 A61.5,59.6 0 0 1 357.7,377 H311'],
+    ['mg', 6, 0.50, 'M247,194 H356.9 A42.9,40.3 0 0 1 356.9,274.6 L359.3,276.7 A41.8,40.65 0 0 1 359.3,358 H317'],
+    ['cy', 14, 0.42, 'M250,214 H359.5 A22,21.4 0 0 1 364.4,256.2'],
+    ['cy', 14, 0.60, 'M311,339 H359.4 A23.3,21.5 0 0 0 364.6,296.6'],
+    // J: three concentric strokes
+    ['cy', 14, 0.55, 'M529.5,174.5 V314.2 A27.3,24.8 0 0 1 502.2,339 H446'],
+    ['mg', 6, 0.70, 'M546.5,171 V314.2 A44.3,43.5 0 0 1 502.2,357.7 H443'],
+    ['cy', 14, 0.62, 'M564.5,174.5 V314.2 A62.3,62.5 0 0 1 502.2,376.7 H446'],
+    // circuit marks, all magenta except the two cyan bars
+    ['mg', 4.6, 0.90, circ(251.1, 238.1, 6.1)],
+    ['mg', 5, 0.95, 'M255.7,242.1 L271.7,255.6'],
+    ['mg', 4.6, 0.90, circ(292.3, 239.3, 6.1)],
+    ['mg', 5, 0.95, 'M292.3,245.6 V288.5 L281.3,304'],
+    ['mg', 4.6, 1.00, circ(268.4, 272.8, 6.1)],
+    ['mg', 6, 1.00, 'M268.2,279 V381.5'],
+    ['mg', 4.6, 1.00, circ(311.5, 357.6, 6)],
+    ['cy', 13, 1.05, 'M249.5,291.5 V375.5'],
+    ['cy', 14, 1.08, 'M286,322 V375']
+  ];
+  // "01" in red
+  var BIN = [
+    '<rect x="307.5" y="260.5" width="21" height="34" rx="5.5"/>',
+    'M340.5,260.5 H345.5 V294.5'
+  ];
+
+  // [path, class, width, duration, delay]
+  var PULSES = [
+    ['M250.5,174.5 H353.6 A64.2,59.5 0 0 1 400.5,274.6 A61.5,59.6 0 0 1 357.7,377 H311', 'pc', 4, 3, -0.4],
+    ['M564.5,174.5 V314.2 A62.3,62.5 0 0 1 502.2,376.7 H446', 'pc', 4, 3, -1.9],
+    ['M171.5,375 V220 A6,6 0 0 1 177.5,214 H224', 'pc', 4, 3, -1.1],
+    ['M76.5,174.5 H223.5', 'pc', 4, 4.5, -2.2],
+    ['M529.5,174.5 V314.2 A27.3,24.8 0 0 1 502.2,339 H446', 'pc', 4, 4.5, -0.3],
+    ['M546.5,171 V314.2 A44.3,43.5 0 0 1 502.2,357.7 H443', 'pm', 2.5, 3, -0.8],
+    ['M153,379 V194', 'pm', 2.5, 3, -2.4],
+    ['M359.5,358 H317', 'pm', 2.5, 4.5, -3.1],
+    ['M247,194 H356.9 A42.9,40.3 0 0 1 356.9,274.6', 'pm', 2.5, 4.5, -1.6]
+  ];
+
+  // Wordmark: monoline glyphs on the measured letter boxes (cap height 37, stroke 5.6).
+  var S = 5.6;
+  var LETTERS = [['T',70,94],['H',101,126],['E',133,158],['B',184,209],['O',215,241],['O',248,273],['L',280,298],['E',304,329],
+                 ['A',336,361],['N',368,393],['J',418,438],['U',445,470],['L',477,496],['I',502,506],['A',513,538],['N',545,570]];
+  function glyph(ch, x0, x1) {
+    var L = x0 + 0.5, R = x1 + 1.5, xl = L + S / 2, xr = R - S / 2, yt = 420 + S / 2, yb = 457 - S / 2, ym = 438.5, r = 5;
+    switch (ch) {
+      case 'T': return ['M' + L + ',' + yt + ' H' + R, 'M' + (L + R) / 2 + ',' + yt + ' V457'];
+      case 'H': return ['M' + xl + ',420 V457', 'M' + xr + ',420 V457', 'M' + xl + ',' + ym + ' H' + xr];
+      case 'E': return ['M' + R + ',' + yt + ' H' + (xl + r) + ' A' + r + ',' + r + ' 0 0 0 ' + xl + ',' + (yt + r) + ' V' + (yb - r) +
+                        ' A' + r + ',' + r + ' 0 0 0 ' + (xl + r) + ',' + yb + ' H' + R, 'M' + xl + ',' + ym + ' H' + (R - 1)];
+      case 'B': return ['M' + xl + ',' + yt + ' H' + (xr - 6) + ' A6,6 0 0 1 ' + xr + ',' + (yt + 6) + ' V' + (yb - 6) + ' A6,6 0 0 1 ' + (xr - 6) + ',' + yb + ' H' + xl + ' Z',
+                        'M' + xl + ',439.5 H' + xr];
+      case 'O': return ['M' + (xl + 7) + ',' + yt + ' H' + (xr - 7) + ' A7,7 0 0 1 ' + xr + ',' + (yt + 7) + ' V' + (yb - 7) + ' A7,7 0 0 1 ' + (xr - 7) + ',' + yb +
+                        ' H' + (xl + 7) + ' A7,7 0 0 1 ' + xl + ',' + (yb - 7) + ' V' + (yt + 7) + ' A7,7 0 0 1 ' + (xl + 7) + ',' + yt + ' Z'];
+      case 'L': return ['M' + xl + ',420 V' + (yb - r) + ' A' + r + ',' + r + ' 0 0 0 ' + (xl + r) + ',' + yb + ' H' + R];
+      case 'A': return ['M' + xl + ',457 V' + (yt + 6) + ' A6,6 0 0 1 ' + (xl + 6) + ',' + yt + ' H' + (xr - 6) + ' A6,6 0 0 1 ' + xr + ',' + (yt + 6) + ' V457',
+                        'M' + xl + ',439.5 H' + xr];
+      case 'N': return ['M' + xl + ',457 V' + yt + ' H' + (xr - 6) + ' A6,6 0 0 1 ' + xr + ',' + (yt + 6) + ' V457'];
+      case 'J': return ['M' + xr + ',420 V' + (yb - 7) + ' A7,7 0 0 1 ' + (xr - 7) + ',' + yb + ' H' + L];
+      case 'U': return ['M' + xl + ',420 V' + (yb - 7) + ' A7,7 0 0 0 ' + (xl + 7) + ',' + yb + ' H' + (xr - 7) + ' A7,7 0 0 0 ' + xr + ',' + (yb - 7) + ' V420'];
+      case 'I': return ['M' + (L + R) / 2 + ',420 V457'];
+    }
+    return [];
+  }
+  var GLYPHS = [];
+  LETTERS.forEach(function (l, i) {
+    glyph(l[0], l[1], l[2]).forEach(function (d) { GLYPHS.push({ d: d, t: 0.4 + i * 0.03 }); });
+  });
+
+  function build(g) {
+    // frame
+    g.appendChild(el('rect', { x: 42, y: 135.5, width: 556, height: 365, rx: 10.5, pathLength: 1, 'class': 'p cy', 'stroke-width': 3.5 }));
+
+    SHAPES.forEach(function (s) {
+      var p = el('path', { d: s[3], pathLength: 1, 'class': 'p ' + s[0], 'stroke-width': s[1] });
+      p.style.setProperty('--d', s[2] + 's');
+      g.appendChild(p);
+    });
+
+    var fl = el('g', { 'class': 'flick' });
+    BIN.forEach(function (d) {
+      var p = d.charAt(0) === '<'
+        ? el('rect', { x: 307.5, y: 260.5, width: 21, height: 34, rx: 5.5, pathLength: 1, 'class': 'p rd', 'stroke-width': 5 })
+        : el('path', { d: d, pathLength: 1, 'class': 'p rd', 'stroke-width': 5 });
+      p.style.setProperty('--d', '1.05s');
+      fl.appendChild(p);
+    });
+    g.appendChild(fl);
+
+    GLYPHS.forEach(function (gl) {
+      var p = el('path', { d: gl.d, pathLength: 1, 'class': 'p cy bt', 'stroke-width': S });
+      p.style.setProperty('--d', gl.t.toFixed(3) + 's');
+      g.appendChild(p);
+    });
+
+    var pg = el('g', { 'class': 'pulses' });
+    var fp = el('rect', { x: 42, y: 135.5, width: 556, height: 365, rx: 10.5, pathLength: 1, 'class': 'pl pc', 'stroke-width': 3 });
+    fp.style.setProperty('--dur', '4.5s'); fp.style.setProperty('--pd', '-1s');
+    pg.appendChild(fp);
+    PULSES.forEach(function (s) {
+      var p = el('path', { d: s[0], pathLength: 1, 'class': 'pl ' + s[1], 'stroke-width': s[2] });
+      p.style.setProperty('--dur', s[3] + 's'); p.style.setProperty('--pd', s[4] + 's');
+      pg.appendChild(p);
+    });
+    g.appendChild(pg);
+  }
+
+  build(document.getElementById('glow'));
+  var crisp = document.getElementById('crisp');
+  build(crisp);
+
+  // glitch ghosts of the wordmark
+  ['ga', 'gb'].forEach(function (c) {
+    var gg = el('g', { 'class': 'ghost ' + c });
+    GLYPHS.forEach(function (gl) { gg.appendChild(el('path', { d: gl.d })); });
+    crisp.appendChild(gg);
+  });
+
+  // static white copy of the artwork, used to confine the light sweep to the strokes
+  var m = document.getElementById('maskArt');
+  SHAPES.forEach(function (s) {
+    m.appendChild(el('path', { d: s[3], fill: 'none', stroke: '#fff', 'stroke-width': s[1], 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
+  });
+  GLYPHS.forEach(function (gl) {
+    m.appendChild(el('path', { d: gl.d, fill: 'none', stroke: '#fff', 'stroke-width': S, 'stroke-linejoin': 'round' }));
+  });
+
+  // binary rain, deterministic so every viewer sees the same loop
+  var seed = 20261016;
+  function rnd() { seed = (seed + 0x6D2B79F5) | 0; var t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }
+  var bits = document.getElementById('bits');
+  for (var i = 0; i < 22; i++) {
+    var b = document.createElement('span');
+    b.className = 'bit';
+    b.textContent = rnd() > 0.5 ? '1' : '0';
+    var dur = rnd() > 0.45 ? 9 : 4.5;
+    b.style.left = (3 + rnd() * 94).toFixed(1) + '%';
+    b.style.fontSize = (10 + Math.floor(rnd() * 6)) + 'px';
+    b.style.setProperty('--rd', dur + 's');
+    b.style.setProperty('--bd', (-rnd() * dur).toFixed(2) + 's');
+    bits.appendChild(b);
+  }
+})();
+</script>
+
+</body></html>
