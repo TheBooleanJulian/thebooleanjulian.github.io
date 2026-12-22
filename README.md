@@ -48,7 +48,7 @@ The homepage is a Windows Vista / Aero-inspired glass design. The previous Windo
 
 ## Screenshots
 
-_Screenshots coming soon — for now, visit the live site at [thebooleanjulian.dev](https://thebooleanjulian.dev/) to see it in action._
+![Home page with the introduction, project suite and recent activity](docs/screenshots/home.jpg)
 
 ## Quick Start
 
